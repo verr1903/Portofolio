@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ===== Design Tokens (Custom Theme) ===== */
+@theme {
+  --color-bg-primary: #2B2D31;
+  --color-text-primary: #D9DADC;
+  --color-accent: #4D9FFF;
+
+  /* Derived colors */
+  --color-surface-card: color-mix(in srgb, #D9DADC 6%, transparent);
+  --color-border-subtle: color-mix(in srgb, #D9DADC 12%, transparent);
+  --color-text-secondary: color-mix(in srgb, #D9DADC 67%, transparent);
+  --color-glow-accent: color-mix(in srgb, #4D9FFF 25%, transparent);
+
+  /* Typography */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-body antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Focus visible ring */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ===== Skeleton Shimmer Keyframes ===== */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-card);
+  border-radius: 8px;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, #D9DADC 8%, transparent) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
