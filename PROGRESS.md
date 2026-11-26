@@ -2,7 +2,7 @@
 
 ## Status Fase
 - [x] Fase 0: Setup proyek
-- [ ] Fase 1: Data dan komponen dasar
+- [x] Fase 1: Data dan komponen dasar
 - [ ] Fase 2: Layout dan routing
 - [ ] Fase 3: Section Hero
 - [ ] Fase 4: Section Tentang Saya
@@ -26,6 +26,9 @@
 - Routing: react-router-dom
 - Palet: bg #2B2D31, teks #D9DADC, aksen #4D9FFF
 - Token warna didefinisikan via @theme di src/styles/index.css
+- Komponen UI: Button (fill sweep + tap), Chip, Skeleton, ImageWithSkeleton, MaskedText
+- Data: 3 project dummy di projects.js, kontak placeholder di contact.js
+- App.jsx saat ini berisi halaman uji komponen (akan diganti Fase 2)
 
 ## Placeholder yang Belum Diganti
 - Foto profil
