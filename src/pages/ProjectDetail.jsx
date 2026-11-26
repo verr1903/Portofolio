@@ -1,4 +1,4 @@
-import { useRef, useEffect } from "react"
+import { useRef } from "react"
 import { useParams, Link } from "react-router-dom"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ExternalLink, Code, CheckCircle } from "lucide-react"
@@ -8,6 +8,7 @@ import MaskedText from "../components/ui/MaskedText"
 import Chip from "../components/ui/Chip"
 import Button from "../components/ui/Button"
 import ImageWithSkeleton from "../components/ui/ImageWithSkeleton"
+import useSEO from "../hooks/useSEO"
 
 const easeSmooth = [0.22, 1, 0.36, 1]
 
@@ -28,15 +29,11 @@ export default function ProjectDetail() {
   const projectIndex = projects.findIndex((p) => p.slug === slug)
   const project = projects[projectIndex]
 
-  // Update document title
-  useEffect(() => {
-    if (project) {
-      document.title = `${project.title} — Portofolio`
-    }
-    return () => {
-      document.title = "Portofolio"
-    }
-  }, [project])
+  // SEO per halaman
+  useSEO(
+    project?.title,
+    project?.shortDescription || project?.description?.slice(0, 160)
+  )
 
   if (!project) return <NotFound />
 

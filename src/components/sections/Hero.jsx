@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import MaskedText from "../ui/MaskedText"
 import Button from "../ui/Button"
+import MagneticWrap from "../ui/MagneticWrap"
 import ScrollIndicator from "../ui/ScrollIndicator"
 
 const easeSmooth = [0.22, 1, 0.36, 1]
@@ -19,6 +20,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      aria-label="Hero — perkenalan singkat"
       className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 text-center overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto w-full">
@@ -75,7 +77,7 @@ export default function Hero() {
           Siap mengubah ide Anda menjadi kenyataan.
         </motion.p>
 
-        {/* Dua tombol */}
+        {/* Dua tombol dengan magnetic effect */}
         <motion.div
           className="flex flex-wrap items-center justify-center gap-4 mt-8"
           variants={fadeUp}
@@ -83,12 +85,16 @@ export default function Hero() {
           animate="visible"
           custom={1.0}
         >
-          <Button variant="primary" icon href="#project">
-            Lihat Project
-          </Button>
-          <Button variant="secondary" href="#kontak">
-            Hubungi Saya
-          </Button>
+          <MagneticWrap strength={0.25}>
+            <Button variant="primary" icon href="#project">
+              Lihat Project
+            </Button>
+          </MagneticWrap>
+          <MagneticWrap strength={0.25}>
+            <Button variant="secondary" href="#kontak">
+              Hubungi Saya
+            </Button>
+          </MagneticWrap>
         </motion.div>
       </div>
 
