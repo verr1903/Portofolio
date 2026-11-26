@@ -5,7 +5,7 @@
 - [x] Fase 1: Data dan komponen dasar
 - [x] Fase 2: Layout dan routing
 - [x] Fase 3: Section Hero
-- [ ] Fase 4: Section Tentang Saya
+- [x] Fase 4: Section Tentang Saya
 - [ ] Fase 5: Section Project (card)
 - [ ] Fase 6: Section Kontak
 - [ ] Fase 7: Overlapping section
@@ -34,6 +34,8 @@
 - Ikon LinkedIn: custom SVG inline (lucide tidak punya ikon brand)
 - Hero: MaskedText pada nama + peran, fade-up pitch + tombol, ScrollIndicator bounce
 - MaskedText mendukung prop `style` untuk clamp font-size
+- About: foto parallax (useScroll+useTransform), glow di belakang foto, skeleton shimmer, 16 chip keahlian, fade-up reveal
+- About menghormati prefers-reduced-motion (parallax dimatikan)
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
