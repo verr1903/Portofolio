@@ -3,7 +3,7 @@
 ## Status Fase
 - [x] Fase 0: Setup proyek
 - [x] Fase 1: Data dan komponen dasar
-- [ ] Fase 2: Layout dan routing
+- [x] Fase 2: Layout dan routing
 - [ ] Fase 3: Section Hero
 - [ ] Fase 4: Section Tentang Saya
 - [ ] Fase 5: Section Project (card)
@@ -28,7 +28,11 @@
 - Token warna didefinisikan via @theme di src/styles/index.css
 - Komponen UI: Button (fill sweep + tap), Chip, Skeleton, ImageWithSkeleton, MaskedText
 - Data: 3 project dummy di projects.js, kontak placeholder di contact.js
-- App.jsx saat ini berisi halaman uji komponen (akan diganti Fase 2)
+- Layout: Navbar (scroll hide/show, hamburger mobile), Footer (ikon sosial), PageTransition (AnimatePresence), ScrollToTop
+- Pages: Home (placeholder sections), ProjectDetail (placeholder), NotFound (404)
+- Routing: BrowserRouter, 3 rute (/, /projects/:slug, *)
+- Ikon LinkedIn: custom SVG inline (lucide tidak punya ikon brand)
+- App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
 - Foto profil
