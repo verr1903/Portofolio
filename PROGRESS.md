@@ -7,7 +7,7 @@
 - [x] Fase 3: Section Hero
 - [x] Fase 4: Section Tentang Saya
 - [x] Fase 5: Section Project (card)
-- [ ] Fase 6: Section Kontak
+- [x] Fase 6: Section Kontak
 - [ ] Fase 7: Overlapping section
 - [ ] Fase 8: Halaman detail project
 - [ ] Fase 9: Polish
@@ -39,6 +39,8 @@
 - ProjectCard: hover y:-8, border aksen, glow, gambar zoom 1.06, overlay "Lihat Detail" slide-up, tap feedback
 - ProjectGrid: stagger reveal, grid 1/2/3 kolom (mobile/tablet/desktop)
 - Projects section: heading MaskedText + ProjectGrid dari data projects.js
+- Contact section: 3 tombol besar (WA, Email, LinkedIn) dari contact.js, hover y:-6, ikon circle, stagger reveal
+- Kontak konsisten di 3 tempat: section Kontak, Navbar (tombol CTA), Footer (ikon sosial)
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
