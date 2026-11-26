@@ -25,6 +25,7 @@ export default function MaskedText({
   children,
   className = "",
   wordClassName = "",
+  style,
   stagger = 0.08,
   duration = 0.7,
   delay = 0,
@@ -33,7 +34,7 @@ export default function MaskedText({
   viewportMargin = "-50px",
 }) {
   if (typeof children !== "string") {
-    return <Tag className={className}>{children}</Tag>
+    return <Tag className={className} style={style}>{children}</Tag>
   }
 
   const words = children.split(" ")
@@ -71,7 +72,7 @@ export default function MaskedText({
       }
 
   return (
-    <Tag className={className}>
+    <Tag className={className} style={style}>
       <motion.span
         className="inline-flex flex-wrap"
         variants={containerVariants}

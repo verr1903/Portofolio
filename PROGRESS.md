@@ -4,7 +4,7 @@
 - [x] Fase 0: Setup proyek
 - [x] Fase 1: Data dan komponen dasar
 - [x] Fase 2: Layout dan routing
-- [ ] Fase 3: Section Hero
+- [x] Fase 3: Section Hero
 - [ ] Fase 4: Section Tentang Saya
 - [ ] Fase 5: Section Project (card)
 - [ ] Fase 6: Section Kontak
@@ -32,6 +32,8 @@
 - Pages: Home (placeholder sections), ProjectDetail (placeholder), NotFound (404)
 - Routing: BrowserRouter, 3 rute (/, /projects/:slug, *)
 - Ikon LinkedIn: custom SVG inline (lucide tidak punya ikon brand)
+- Hero: MaskedText pada nama + peran, fade-up pitch + tombol, ScrollIndicator bounce
+- MaskedText mendukung prop `style` untuk clamp font-size
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
