@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#2B2D31"/>
+  <rect x="40" y="40" width="720" height="420" rx="16" fill="#4D9FFF" opacity="0.08" stroke="#4D9FFF" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="400" y="240" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="28" font-weight="600" opacity="0.7">Sistem Manajemen Tugas</text>
+  <text x="400" y="280" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="16" opacity="0.4">Placeholder Thumbnail</text>
+</svg>

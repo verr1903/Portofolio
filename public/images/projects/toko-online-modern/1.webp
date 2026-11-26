@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#2B2D31"/>
+  <rect x="60" y="60" width="1080" height="630" rx="16" fill="#4D9FFF" opacity="0.06" stroke="#4D9FFF" stroke-opacity="0.15" stroke-width="1"/>
+  <text x="600" y="360" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="32" font-weight="600" opacity="0.6">Toko Online Modern</text>
+  <text x="600" y="410" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="18" opacity="0.4">Screenshot 1</text>
+</svg>
