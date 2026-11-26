@@ -8,7 +8,7 @@
 - [x] Fase 4: Section Tentang Saya
 - [x] Fase 5: Section Project (card)
 - [x] Fase 6: Section Kontak
-- [ ] Fase 7: Overlapping section
+- [x] Fase 7: Overlapping section
 - [ ] Fase 8: Halaman detail project
 - [ ] Fase 9: Polish
 - [ ] Fase 10: Konten asli dan deploy
@@ -41,6 +41,9 @@
 - Projects section: heading MaskedText + ProjectGrid dari data projects.js
 - Contact section: 3 tombol besar (WA, Email, LinkedIn) dari contact.js, hover y:-6, ikon circle, stagger reveal
 - Kontak konsisten di 3 tempat: section Kontak, Navbar (tombol CTA), Footer (ikon sosial)
+- StickySection wrapper: position sticky, z-index bertingkat, scale 1→0.95 + opacity 1→0.6, rounded-t 32/48px, shadow
+- Overlapping: section tidak dimodifikasi, hanya dibungkus StickySection di Home.jsx
+- StickySection menghormati prefers-reduced-motion (scale/opacity statis)
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
