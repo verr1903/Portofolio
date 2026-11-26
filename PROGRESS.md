@@ -6,7 +6,7 @@
 - [x] Fase 2: Layout dan routing
 - [x] Fase 3: Section Hero
 - [x] Fase 4: Section Tentang Saya
-- [ ] Fase 5: Section Project (card)
+- [x] Fase 5: Section Project (card)
 - [ ] Fase 6: Section Kontak
 - [ ] Fase 7: Overlapping section
 - [ ] Fase 8: Halaman detail project
@@ -36,6 +36,9 @@
 - MaskedText mendukung prop `style` untuk clamp font-size
 - About: foto parallax (useScroll+useTransform), glow di belakang foto, skeleton shimmer, 16 chip keahlian, fade-up reveal
 - About menghormati prefers-reduced-motion (parallax dimatikan)
+- ProjectCard: hover y:-8, border aksen, glow, gambar zoom 1.06, overlay "Lihat Detail" slide-up, tap feedback
+- ProjectGrid: stagger reveal, grid 1/2/3 kolom (mobile/tablet/desktop)
+- Projects section: heading MaskedText + ProjectGrid dari data projects.js
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
