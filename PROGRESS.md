@@ -9,7 +9,7 @@
 - [x] Fase 5: Section Project (card)
 - [x] Fase 6: Section Kontak
 - [x] Fase 7: Overlapping section
-- [ ] Fase 8: Halaman detail project
+- [x] Fase 8: Halaman detail project
 - [ ] Fase 9: Polish
 - [ ] Fase 10: Konten asli dan deploy
 
@@ -44,6 +44,9 @@
 - StickySection wrapper: position sticky, z-index bertingkat, scale 1→0.95 + opacity 1→0.6, rounded-t 32/48px, shadow
 - Overlapping: section tidak dimodifikasi, hanya dibungkus StickySection di Home.jsx
 - StickySection menghormati prefers-reduced-motion (scale/opacity statis)
+- ProjectDetail: tombol kembali, MaskedText judul, meta (tahun+peran), chips, HeroImage parallax+skeleton, deskripsi, fitur (CheckCircle), galeri grid, CTA (Live Demo + Source Code), navigasi prev/next
+- HeroImage: parallax useScroll/useTransform, reduced-motion safe, rounded-3xl, border
+- Document title diperbarui per project
 - App.jsx berisi router dengan Navbar + Footer wrapping semua halaman
 
 ## Placeholder yang Belum Diganti
