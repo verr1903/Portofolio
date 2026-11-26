@@ -77,8 +77,7 @@ export default function Contact() {
           viewport={{ once: true, margin: "-60px" }}
           custom={0.2}
         >
-          Punya project menarik atau ingin berdiskusi? Hubungi saya melalui
-          salah satu kanal di bawah ini.
+          Punya project menarik atau ingin berdiskusi? Hubungi saya dibawah
         </motion.p>
 
         {/* Tiga tombol besar */}

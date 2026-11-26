@@ -40,6 +40,7 @@ export default function StickySection({
   return (
     <div
       ref={sectionRef}
+      data-sticky-wrapper
       className="relative"
       style={{ zIndex: index + 1 }}
     >
@@ -54,7 +55,7 @@ export default function StickySection({
         {/* Rounded top + shadow untuk section yang menimpa */}
         <div
           className={`
-            bg-bg-primary
+            bg-bg-primary/85 backdrop-blur-md
             ${roundedTop ? "rounded-t-[32px] md:rounded-t-[48px] shadow-[0_-8px_30px_rgba(0,0,0,0.3)]" : ""}
           `}
         >

@@ -8,10 +8,10 @@ const easeSmooth = [0.22, 1, 0.36, 1]
 
 // Daftar keahlian — [ISI] ganti dengan keahlian asli
 const skills = [
-  "HTML", "CSS", "JavaScript", "TypeScript",
-  "React", "Next.js", "Node.js", "Laravel",
-  "Tailwind CSS", "Framer Motion", "MySQL", "MongoDB",
-  "Git", "Figma", "REST API", "Vite",
+  "HTML", "CSS", "JavaScript", "Codeigniter",
+  "PHP", "React", "Laravel",
+  "Tailwind CSS", "MySQL", "Bootstrap",
+  "Git", "REST API"
 ]
 
 // Variants untuk reveal saat scroll

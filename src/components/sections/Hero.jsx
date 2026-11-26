@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import MaskedText from "../ui/MaskedText"
+import TechText from "../ui/TechText"
 import Button from "../ui/Button"
 import MagneticWrap from "../ui/MagneticWrap"
 import ScrollIndicator from "../ui/ScrollIndicator"
@@ -21,39 +22,47 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="Hero — perkenalan singkat"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 text-center overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 pt-20 pb-24 text-center overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto w-full">
-        {/* Sapaan */}
-        <motion.p
-          className="text-text-secondary text-base md:text-lg mb-4"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0}
-        >
-          Halo, saya
-        </motion.p>
 
-        {/* Nama — masking text, ukuran besar dramatis */}
-        <MaskedText
-          as="h1"
-          className="font-heading font-bold leading-[1.1] tracking-tight"
-          style={{
-            fontSize: "clamp(3rem, 10vw, 7rem)",
-          }}
-          triggerOnView={false}
-          delay={0.15}
-          stagger={0.1}
-          duration={0.8}
-        >
-          Nama Lengkap
-        </MaskedText>
+        {/* Nama — TechText interaktif */}
+        <h1 className="w-full relative h-[150px] sm:h-[200px] md:h-[260px] lg:h-[300px]">
+          <TechText
+            text="VERRY ADRIAN"
+            fontWeight={600}
+            fontSize={150}
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            specks={15}
+            intro="type"
+            introDuration={2}
+            clickKick
+            guides={false}
+            fontFamily=""
+            letterSpacing={-0.05}
+            accentColor="#d9dadc"
+            reach={200}
+            softness={0.7}
+            lineStyle="dashed"
+            strokeWidth={1.5}
+            speed={1}
+            bounce={0.3}
+            selection
+            labels
+            color="#4d9fff"
+            align="center"
+            draggable
+            sweep
+            className="font-heading"
+          />
+        </h1>
 
         {/* Peran — masking text, warna aksen */}
         <MaskedText
           as="h2"
-          className="font-heading font-semibold text-accent leading-tight mt-2 md:mt-4"
+          className="font-heading font-semibold text-accent leading-tight mt-1 md:mt-2"
           style={{
             fontSize: "clamp(1.25rem, 4vw, 2.5rem)",
           }}
