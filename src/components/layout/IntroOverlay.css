@@ -1,4 +1,5 @@
 @layer components {
+
   /* ===== Intro Overlay ===== */
   .intro-overlay {
     position: fixed;
@@ -15,7 +16,7 @@
   .intro-overlay__bg {
     position: absolute;
     inset: 0;
-    background: #F9F8FF;
+    background: #FFFFFF;
   }
 
   /* Garis horizontal dekoratif di tengah */
@@ -25,13 +26,11 @@
     left: 50%;
     width: 120px;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      #8B5CF6 30%,
-      #8B5CF6 70%,
-      transparent 100%
-    );
+    background: linear-gradient(90deg,
+        transparent 0%,
+        #B89552 30%,
+        #B89552 70%,
+        transparent 100%);
     transform-origin: center;
     translate: -50% -50%;
     opacity: 0.6;
@@ -49,12 +48,12 @@
   }
 
   .intro-overlay__bracket {
-    color: #28243A;
+    color: #171717;
     opacity: 0.5;
   }
 
   .intro-overlay__v {
-    color: #8B5CF6;
+    color: #B89552;
   }
 
   /* Nama letter-stagger */
@@ -73,7 +72,7 @@
     font-size: clamp(0.875rem, 2.5vw, 1.125rem);
     font-weight: 500;
     letter-spacing: 0.25em;
-    color: #28243A;
+    color: #171717;
   }
 
   .intro-overlay__space {
@@ -88,7 +87,7 @@
     font-family: "Inter", sans-serif;
     font-size: clamp(0.75rem, 1.5vw, 0.875rem);
     font-weight: 400;
-    color: #8B5CF6;
+    color: #B89552;
     letter-spacing: 0.1em;
     margin-top: 0.75rem;
     text-transform: uppercase;
@@ -102,7 +101,7 @@
     translate: -50% 0;
     font-family: "Inter", sans-serif;
     font-size: 0.75rem;
-    color: #28243A;
+    color: #171717;
     letter-spacing: 0.05em;
     z-index: 1;
   }

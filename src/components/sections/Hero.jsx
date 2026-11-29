@@ -64,7 +64,7 @@ export default function Hero() {
             guides={false}
             fontFamily=""
             letterSpacing={-0.05}
-            accentColor="#28243A"
+            accentColor="#171717"
             reach={200}
             softness={0.7}
             lineStyle="dashed"
@@ -73,7 +73,7 @@ export default function Hero() {
             bounce={0.3}
             selection
             labels
-            color="#8B5CF6"
+            color="#B89552"
             align="center"
             draggable
             sweep

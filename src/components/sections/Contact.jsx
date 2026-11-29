@@ -108,7 +108,7 @@ export default function Contact() {
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 className="group flex flex-col items-center gap-3 p-6 md:p-8
                            rounded-2xl bg-surface-card border border-border-subtle
-                           hover:border-accent/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)]
+                           hover:border-accent/40 hover:shadow-[0_0_30px_rgba(184,149,82,0.18)]
                            transition-colors duration-300 cursor-pointer
                            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 {...externalProps}

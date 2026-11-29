@@ -25,8 +25,8 @@ function App() {
       {/* Background & cursor — tampil setelah intro selesai */}
       {introComplete && (
         <SideRays
-          rayColor1="#8B5CF6"
-          rayColor2="#C4B5FD"
+          rayColor1="#B89552"
+          rayColor2="#E5D5B5"
           origin="top-right"
           speed={2.5}
           intensity={2}
@@ -38,7 +38,7 @@ function App() {
       )}
       {introComplete && (
         <GlowCursor
-          color="#8B5CF6"
+          color="#B89552"
           intensity={1.3}
           trailWidth={3}
           linger={1.4}

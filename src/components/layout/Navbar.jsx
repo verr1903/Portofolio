@@ -148,10 +148,10 @@ export default function Navbar() {
           prefersReduced
             ? { opacity: hidden ? 0 : 1 }
             : {
-                y: hidden ? -96 : 0,
-                opacity: hidden ? 0 : 1,
-                scale: hidden ? 0.94 : 1,
-              }
+              y: hidden ? -96 : 0,
+              opacity: hidden ? 0 : 1,
+              scale: hidden ? 0.94 : 1,
+            }
         }
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -161,8 +161,8 @@ export default function Navbar() {
           aria-label="Navigasi utama"
           layout={!prefersReduced}
           transition={islandSpring}
-          color="#8B5CF6"
-          trailColor="#28243A"
+          color="#B89552"
+          trailColor="#171717"
           duration={7}
           direction="clockwise"
           stars={1}
@@ -174,21 +174,20 @@ export default function Navbar() {
           sparkle
           clickPulse={false}
           theme="light"
-          backgroundColor="rgba(249, 248, 255, 0.85)"
-          textColor="#28243A"
+          backgroundColor="rgba(255, 255, 255, 0.85)"
+          textColor="#171717"
           borderColor={
             scrolled
-              ? "rgba(139, 92, 246, 0.25)"
-              : "rgba(40, 36, 58, 0.12)"
+              ? "rgba(184, 149, 82, 0.3)"
+              : "rgba(23, 23, 23, 0.12)"
           }
           className={`
             hidden md:flex items-center pointer-events-auto
             backdrop-blur-xl
-            shadow-[0_12px_36px_rgba(40,36,58,0.12),0_0_20px_rgba(139,92,246,0.08)]
-            ${
-              scrolled
-                ? "px-2.5 py-1.5 gap-3"
-                : "px-3 py-1.5 gap-6"
+            shadow-[0_12px_36px_rgba(23,23,23,0.1),0_0_20px_rgba(184,149,82,0.08)]
+            ${scrolled
+              ? "px-2.5 py-1.5 gap-3"
+              : "px-3 py-1.5 gap-6"
             }
           `}
         >
@@ -228,10 +227,9 @@ export default function Navbar() {
                     className={`
                       relative z-10 flex items-center gap-1.5 px-4 min-h-[44px] rounded-full
                       text-sm font-medium transition-colors duration-200
-                      ${
-                        isActive || isHighlighted
-                          ? "text-text-primary"
-                          : "text-text-secondary hover:text-text-primary"
+                      ${isActive || isHighlighted
+                        ? "text-text-primary"
+                        : "text-text-secondary hover:text-text-primary"
                       }
                     `}
                   >
@@ -262,7 +260,7 @@ export default function Navbar() {
             })}
           </ul>
 
-         
+
         </StarBorder>
 
         {/* ================= MOBILE DYNAMIC ISLAND ================= */}
@@ -271,8 +269,8 @@ export default function Navbar() {
           aria-label="Navigasi mobile"
           layout={!prefersReduced}
           transition={islandSpring}
-          color="#8B5CF6"
-          trailColor="#28243A"
+          color="#B89552"
+          trailColor="#171717"
           duration={7}
           direction="clockwise"
           stars={1}
@@ -284,21 +282,20 @@ export default function Navbar() {
           sparkle
           clickPulse={false}
           theme="light"
-          backgroundColor="rgba(249, 248, 255, 0.9)"
-          textColor="#28243A"
+          backgroundColor="rgba(255, 255, 255, 0.9)"
+          textColor="#171717"
           borderColor={
             mobileOpen
-              ? "rgba(139, 92, 246, 0.3)"
-              : "rgba(40, 36, 58, 0.12)"
+              ? "rgba(184, 149, 82, 0.35)"
+              : "rgba(23, 23, 23, 0.12)"
           }
           className={`
             flex md:hidden flex-col items-stretch justify-start gap-0 p-0
             pointer-events-auto backdrop-blur-xl
-            shadow-[0_14px_40px_rgba(40,36,58,0.14),0_0_24px_rgba(139,92,246,0.1)]
-            ${
-              mobileOpen
-                ? "w-[min(calc(100vw-24px),380px)]"
-                : "w-auto min-w-[250px] max-w-[330px]"
+            shadow-[0_14px_40px_rgba(23,23,23,0.12),0_0_24px_rgba(184,149,82,0.1)]
+            ${mobileOpen
+              ? "w-[min(calc(100vw-24px),380px)]"
+              : "w-auto min-w-[250px] max-w-[330px]"
             }
           `}
         >
@@ -352,10 +349,9 @@ export default function Navbar() {
               className={`
                 min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center
                 transition-colors duration-200 cursor-pointer shrink-0
-                ${
-                  mobileOpen
-                    ? "bg-accent text-bg-primary"
-                    : "bg-surface-card border border-border-subtle text-text-primary hover:text-accent"
+                ${mobileOpen
+                  ? "bg-accent text-bg-primary"
+                  : "bg-surface-card border border-border-subtle text-text-primary hover:text-accent"
                 }
               `}
             >
@@ -404,20 +400,18 @@ export default function Navbar() {
                         className={`
                           flex items-center justify-between px-4 min-h-[44px] rounded-2xl
                           text-sm font-medium transition-colors
-                          ${
-                            location.pathname === "/" && activeSection === "hero"
-                              ? "bg-accent/15 text-text-primary border border-accent/25"
-                              : "text-text-secondary hover:bg-surface-card hover:text-text-primary"
+                          ${location.pathname === "/" && activeSection === "hero"
+                            ? "bg-accent/15 text-text-primary border border-accent/25"
+                            : "text-text-secondary hover:bg-surface-card hover:text-text-primary"
                           }
                         `}
                       >
                         <span className="flex items-center gap-2.5">
                           <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              location.pathname === "/" && activeSection === "hero"
-                                ? "bg-accent"
-                                : "bg-text-secondary/40"
-                            }`}
+                            className={`w-1.5 h-1.5 rounded-full ${location.pathname === "/" && activeSection === "hero"
+                              ? "bg-accent"
+                              : "bg-text-secondary/40"
+                              }`}
                             aria-hidden="true"
                           />
                           Beranda
@@ -438,20 +432,18 @@ export default function Navbar() {
                             className={`
                               flex items-center justify-between px-4 min-h-[44px] rounded-2xl
                               text-sm font-medium transition-colors
-                              ${
-                                isActive
-                                  ? "bg-accent/15 text-text-primary border border-accent/25"
-                                  : "text-text-secondary hover:bg-surface-card hover:text-text-primary"
+                              ${isActive
+                                ? "bg-accent/15 text-text-primary border border-accent/25"
+                                : "text-text-secondary hover:bg-surface-card hover:text-text-primary"
                               }
                             `}
                           >
                             <span className="flex items-center gap-2.5">
                               <span
-                                className={`w-1.5 h-1.5 rounded-full ${
-                                  isActive
-                                    ? "bg-accent"
-                                    : "bg-text-secondary/40"
-                                }`}
+                                className={`w-1.5 h-1.5 rounded-full ${isActive
+                                  ? "bg-accent"
+                                  : "bg-text-secondary/40"
+                                  }`}
                                 aria-hidden="true"
                               />
                               {link.label}

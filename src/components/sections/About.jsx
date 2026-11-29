@@ -84,10 +84,10 @@ export default function About() {
                   shape="dot"
                   cellSize={6}
                   angle={63}
-                  inkColor="#28243A"
-                  paperColor="#F9F8FF"
+                  inkColor="#171717"
+                  paperColor="#FFFFFF"
                   revealRadius={160}
-                  accentColor="#8B5CF6"
+                  accentColor="#B89552"
                   reverse
                   className="w-full h-full"
                 />
@@ -96,9 +96,9 @@ export default function About() {
           </motion.div>
 
           {/* Teks dan keahlian */}
-          <div style={{ 
-                marginLeft: "-50px"
-               }}>
+          <div style={{
+            marginLeft: "-50px"
+          }}>
             {/* Paragraf profil */}
             <motion.p
               className="text-text-secondary text-base md:text-lg leading-relaxed mb-4"

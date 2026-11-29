@@ -34,7 +34,7 @@ export default function ProjectCard({ project, index = 0 }) {
       <Link
         to={`/projects/${project.slug}`}
         className="group block rounded-2xl overflow-hidden bg-surface-card border border-border-subtle
-                   transition-all duration-500 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)]
+                   transition-all duration-500 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(184,149,82,0.18)]
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         aria-label={`Lihat detail project ${project.title}`}
       >
