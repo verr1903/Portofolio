@@ -1,4 +1,5 @@
-import { motion } from "framer-motion"
+import { useRef } from "react"
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import MaskedText from "../ui/MaskedText"
 import TechText from "../ui/TechText"
 import Button from "../ui/Button"
@@ -18,13 +19,34 @@ const fadeUp = {
 }
 
 export default function Hero() {
+  const heroRef = useRef(null)
+  const prefersReduced = useReducedMotion()
+
+  // Parallax scroll-away: konten Hero naik + fade saat di-scroll
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const contentScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95])
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Hero — perkenalan singkat"
       className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 pt-20 pb-24 text-center overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto w-full">
+      <motion.div
+        className="max-w-[1200px] mx-auto w-full will-change-transform"
+        style={
+          prefersReduced
+            ? {}
+            : { y: contentY, opacity: contentOpacity, scale: contentScale }
+        }
+      >
 
         {/* Nama — TechText interaktif */}
         <h1 className="w-full relative h-[150px] sm:h-[200px] md:h-[260px] lg:h-[300px]">
@@ -104,7 +126,7 @@ export default function Hero() {
             </Button>
           </MagneticWrap>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Indikator scroll */}
       <ScrollIndicator />
