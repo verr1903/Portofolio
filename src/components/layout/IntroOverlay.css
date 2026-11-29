@@ -1,0 +1,116 @@
+@layer components {
+  /* ===== Intro Overlay ===== */
+  .intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .intro-overlay__bg {
+    position: absolute;
+    inset: 0;
+    background: #2b2d31;
+  }
+
+  /* Garis horizontal dekoratif di tengah */
+  .intro-overlay__line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #4d9fff 30%,
+      #4d9fff 70%,
+      transparent 100%
+    );
+    transform-origin: center;
+    translate: -50% -50%;
+    opacity: 0.6;
+  }
+
+  /* Logo "<V />" */
+  .intro-overlay__logo {
+    position: relative;
+    z-index: 1;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .intro-overlay__bracket {
+    color: #d9dadc;
+    opacity: 0.5;
+  }
+
+  .intro-overlay__v {
+    color: #4d9fff;
+  }
+
+  /* Nama letter-stagger */
+  .intro-overlay__name {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+  }
+
+  .intro-overlay__letter {
+    display: inline-block;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: #d9dadc;
+  }
+
+  .intro-overlay__space {
+    display: inline-block;
+    width: 0.5em;
+  }
+
+  /* Subtitle */
+  .intro-overlay__subtitle {
+    position: relative;
+    z-index: 1;
+    font-family: "Inter", sans-serif;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+    font-weight: 400;
+    color: #4d9fff;
+    letter-spacing: 0.1em;
+    margin-top: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* Skip indicator */
+  .intro-overlay__skip {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    translate: -50% 0;
+    font-family: "Inter", sans-serif;
+    font-size: 0.75rem;
+    color: #d9dadc;
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  /* ===== Reduced Motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .intro-overlay {
+      display: none;
+    }
+  }
+}

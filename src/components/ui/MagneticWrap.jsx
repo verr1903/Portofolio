@@ -1,4 +1,4 @@
-import { useRef, useCallback } from "react"
+import { useRef, useState, useCallback } from "react"
 import { useMotionValue, useSpring, motion } from "framer-motion"
 import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 
@@ -18,6 +18,7 @@ export default function MagneticWrap({
 }) {
   const ref = useRef(null)
   const prefersReduced = useReducedMotionSafe()
+  const [_hovered, setHovered] = useState(false)
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -39,6 +40,7 @@ export default function MagneticWrap({
   const handleMouseLeave = useCallback(() => {
     x.set(0)
     y.set(0)
+    setHovered(false)
   }, [x, y])
 
   if (prefersReduced) {

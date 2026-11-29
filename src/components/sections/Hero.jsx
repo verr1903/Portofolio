@@ -82,8 +82,7 @@ export default function Hero() {
           animate="visible"
           custom={0.8}
         >
-          Membangun pengalaman digital yang cepat, indah, dan fungsional.
-          Siap mengubah ide Anda menjadi kenyataan.
+          Selamat Datang Di Website Portofolio Saya!
         </motion.p>
 
         {/* Dua tombol dengan magnetic effect */}

@@ -1,17 +1,17 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import MaskedText from "../ui/MaskedText"
-import ImageWithSkeleton from "../ui/ImageWithSkeleton"
+import HalftoneReveal from "../ui/HalftoneReveal"
 import Chip from "../ui/Chip"
 
 const easeSmooth = [0.22, 1, 0.36, 1]
 
-// Daftar keahlian — [ISI] ganti dengan keahlian asli
+// Daftar keahlian berdasarkan CV
 const skills = [
-  "HTML", "CSS", "JavaScript", "Codeigniter",
-  "PHP", "React", "Laravel",
-  "Tailwind CSS", "MySQL", "Bootstrap",
-  "Git", "REST API"
+  "Laravel", "CodeIgniter", "WordPress", "Python",
+  "React", "Kotlin", "Docker", "MySQL",
+  "Web Development", "System Analysis", "REST API",
+  "Machine Learning", "Deep Learning", "Generative AI", "Git",
 ]
 
 // Variants untuk reveal saat scroll
@@ -68,25 +68,38 @@ export default function About() {
               className="absolute -inset-4 rounded-3xl bg-glow-accent blur-2xl opacity-40"
               aria-hidden="true"
             />
-            <div className="relative overflow-hidden rounded-2xl border border-border-subtle" style={{ height: "120%" }}>
+            <div
+              className="relative overflow-hidden rounded-2xl border border-border-subtle aspect-[4/5]"
+              style={{ height: "120%", marginRight: "-150px" }}
+              role="img"
+              aria-label="Foto profil — Verry Adrian"
+            >
               <motion.div
                 style={{ y: prefersReduced ? 0 : imgY }}
-                className="w-full h-[120%]"
+                className="w-full h-[110%]"
               >
-                <ImageWithSkeleton
-                  src="/images/profile.webp"
-                  alt="Foto profil — [ISI] ganti dengan foto asli"
-                  aspectRatio="4/5"
+                <HalftoneReveal
+                  src="/images/erasebg-transformed.png"
+                  mode="mono"
+                  shape="dot"
+                  cellSize={6}
+                  angle={63}
+                  inkColor="#d9dadc"
+                  paperColor="#2b2d31"
+                  revealRadius={160}
+                  accentColor="#4d9fff"
+                  reverse
                   className="w-full h-full"
-                  imgClassName="scale-110"
                 />
               </motion.div>
             </div>
           </motion.div>
 
           {/* Teks dan keahlian */}
-          <div>
-            {/* Paragraf profil — [ISI] ganti dengan paragraf asli */}
+          <div style={{ 
+                marginLeft: "-50px"
+               }}>
+            {/* Paragraf profil */}
             <motion.p
               className="text-text-secondary text-base md:text-lg leading-relaxed mb-4"
               variants={fadeUpVariant}
@@ -94,24 +107,20 @@ export default function About() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
             >
-              Halo! Saya seorang developer yang bersemangat membangun
-              pengalaman web modern dan berkualitas tinggi. Dengan pengalaman
-              di bidang front-end dan back-end, saya terbiasa menangani proyek
-              dari konsep hingga deployment.
+              Halo! Saya lulusan D4 Teknik Informatika{' '}
+              <span className="text-text-primary font-medium">Politeknik Caltex Riau</span>{' '}
+              yang berfokus membangun aplikasi dan sistem digital yang rapi, fungsional, dan mudah digunakan.
             </motion.p>
 
             <motion.p
-              className="text-text-secondary text-base md:text-lg leading-relaxed mb-8"
+              className="text-text-secondary text-base md:text-lg leading-relaxed mb-6"
               variants={fadeUpVariant}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
               custom={0.1}
             >
-              Saya percaya bahwa detail kecil membuat perbedaan besar —
-              mulai dari animasi yang halus, kode yang bersih, hingga performa
-              yang optimal. Selalu terbuka untuk tantangan baru dan kolaborasi
-              yang menarik.
+              Saya senang mengubah ide dan kebutuhan bisnis menjadi solusi nyata, mulai dari pengembangan web, integrasi data, AI, hingga aplikasi mobile. Terbuka untuk kolaborasi, proyek baru, maupun peluang karier di bidang teknologi.
             </motion.p>
 
             {/* Daftar keahlian */}

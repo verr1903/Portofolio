@@ -8,6 +8,7 @@ import {
 } from "framer-motion"
 import { Menu, X, ArrowUpRight } from "lucide-react"
 import Button from "../ui/Button"
+import StarBorder from "../ui/StarBorder"
 import { contact } from "../../data/contact"
 import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 
@@ -155,19 +156,39 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* ================= DESKTOP DYNAMIC ISLAND ================= */}
-        <motion.nav
+        <StarBorder
+          as={motion.nav}
           aria-label="Navigasi utama"
           layout={!prefersReduced}
           transition={islandSpring}
+          color="#4d9fff"
+          trailColor="#d9dadc"
+          duration={7}
+          direction="clockwise"
+          stars={1}
+          trailLength={0.3}
+          thickness={1.5}
+          radius={24}
+          glow={0.7}
+          hover="none"
+          sparkle
+          clickPulse={false}
+          theme="dark"
+          backgroundColor="rgba(43, 45, 49, 0.85)"
+          textColor="#D9DADC"
+          borderColor={
+            scrolled
+              ? "rgba(77, 159, 255, 0.25)"
+              : "rgba(217, 218, 220, 0.12)"
+          }
           className={`
             hidden md:flex items-center pointer-events-auto
-            rounded-full bg-bg-primary/85 backdrop-blur-xl
-            border transition-colors duration-300
+            backdrop-blur-xl
             shadow-[0_12px_36px_rgba(0,0,0,0.45),0_0_20px_rgba(77,159,255,0.06)]
             ${
               scrolled
-                ? "border-accent/25 px-2.5 py-1.5 gap-3"
-                : "border-border-subtle px-3 py-1.5 gap-6"
+                ? "px-2.5 py-1.5 gap-3"
+                : "px-3 py-1.5 gap-6"
             }
           `}
         >
@@ -241,33 +262,43 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* CTA Pill */}
-          <Button
-            variant="primary"
-            href={contact.whatsapp.url}
-            external
-            aria-label={contact.whatsapp.ariaLabel}
-            className="!rounded-full !text-xs !px-5 !py-2 shrink-0"
-          >
-            Hubungi Saya
-          </Button>
-        </motion.nav>
+         
+        </StarBorder>
 
         {/* ================= MOBILE DYNAMIC ISLAND ================= */}
-        <motion.nav
+        <StarBorder
+          as={motion.nav}
           aria-label="Navigasi mobile"
           layout={!prefersReduced}
           transition={islandSpring}
-          style={{ borderRadius: 28 }}
+          color="#4d9fff"
+          trailColor="#d9dadc"
+          duration={7}
+          direction="clockwise"
+          stars={1}
+          trailLength={0.3}
+          thickness={1.5}
+          radius={24}
+          glow={0.7}
+          hover="none"
+          sparkle
+          clickPulse={false}
+          theme="dark"
+          backgroundColor="rgba(43, 45, 49, 0.9)"
+          textColor="#D9DADC"
+          borderColor={
+            mobileOpen
+              ? "rgba(77, 159, 255, 0.3)"
+              : "rgba(217, 218, 220, 0.12)"
+          }
           className={`
-            md:hidden pointer-events-auto overflow-hidden
-            bg-bg-primary/90 backdrop-blur-xl
-            border transition-colors duration-300
+            flex md:hidden flex-col items-stretch justify-start gap-0 p-0
+            pointer-events-auto backdrop-blur-xl
             shadow-[0_14px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(77,159,255,0.08)]
             ${
               mobileOpen
-                ? "w-[min(calc(100vw-24px),380px)] border-accent/30"
-                : "w-auto min-w-[250px] max-w-[330px] border-border-subtle"
+                ? "w-[min(calc(100vw-24px),380px)]"
+                : "w-auto min-w-[250px] max-w-[330px]"
             }
           `}
         >
@@ -449,7 +480,7 @@ export default function Navbar() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.nav>
+        </StarBorder>
       </motion.header>
     </>
   )
