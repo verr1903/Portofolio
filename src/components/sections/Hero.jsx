@@ -1,10 +1,14 @@
-import { useRef } from "react"
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
+import { useRef, useEffect } from "react"
+import { motion } from "framer-motion"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import MaskedText from "../ui/MaskedText"
 import TechText from "../ui/TechText"
 import Button from "../ui/Button"
 import MagneticWrap from "../ui/MagneticWrap"
 import ScrollIndicator from "../ui/ScrollIndicator"
+
+gsap.registerPlugin(ScrollTrigger)
 
 const easeSmooth = [0.22, 1, 0.36, 1]
 
@@ -20,17 +24,32 @@ const fadeUp = {
 
 export default function Hero() {
   const heroRef = useRef(null)
-  const prefersReduced = useReducedMotion()
+  const contentRef = useRef(null)
 
-  // Parallax scroll-away: konten Hero naik + fade saat di-scroll
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  })
+  // Parallax GSAP murni saat scroll ke bawah
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (mediaQuery.matches) return
 
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -120])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
-  const contentScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95])
+    const hero = heroRef.current
+    const content = contentRef.current
+    if (!hero || !content) return
+
+    const ctx = gsap.context(() => {
+      gsap.to(content, {
+        y: 120,
+        ease: "none",
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      })
+    }, hero)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <section
@@ -39,13 +58,9 @@ export default function Hero() {
       aria-label="Hero — perkenalan singkat"
       className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 pt-20 pb-24 text-center overflow-hidden"
     >
-      <motion.div
+      <div
+        ref={contentRef}
         className="max-w-[1200px] mx-auto w-full will-change-transform"
-        style={
-          prefersReduced
-            ? {}
-            : { y: contentY, opacity: contentOpacity, scale: contentScale }
-        }
       >
 
         {/* Nama — TechText interaktif */}
@@ -126,7 +141,7 @@ export default function Hero() {
             </Button>
           </MagneticWrap>
         </motion.div>
-      </motion.div>
+      </div>
 
       {/* Indikator scroll */}
       <ScrollIndicator />
