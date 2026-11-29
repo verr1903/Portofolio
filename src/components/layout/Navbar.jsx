@@ -161,8 +161,8 @@ export default function Navbar() {
           aria-label="Navigasi utama"
           layout={!prefersReduced}
           transition={islandSpring}
-          color="#4d9fff"
-          trailColor="#d9dadc"
+          color="#8B5CF6"
+          trailColor="#28243A"
           duration={7}
           direction="clockwise"
           stars={1}
@@ -173,18 +173,18 @@ export default function Navbar() {
           hover="none"
           sparkle
           clickPulse={false}
-          theme="dark"
-          backgroundColor="rgba(43, 45, 49, 0.85)"
-          textColor="#D9DADC"
+          theme="light"
+          backgroundColor="rgba(249, 248, 255, 0.85)"
+          textColor="#28243A"
           borderColor={
             scrolled
-              ? "rgba(77, 159, 255, 0.25)"
-              : "rgba(217, 218, 220, 0.12)"
+              ? "rgba(139, 92, 246, 0.25)"
+              : "rgba(40, 36, 58, 0.12)"
           }
           className={`
             hidden md:flex items-center pointer-events-auto
             backdrop-blur-xl
-            shadow-[0_12px_36px_rgba(0,0,0,0.45),0_0_20px_rgba(77,159,255,0.06)]
+            shadow-[0_12px_36px_rgba(40,36,58,0.12),0_0_20px_rgba(139,92,246,0.08)]
             ${
               scrolled
                 ? "px-2.5 py-1.5 gap-3"
@@ -271,8 +271,8 @@ export default function Navbar() {
           aria-label="Navigasi mobile"
           layout={!prefersReduced}
           transition={islandSpring}
-          color="#4d9fff"
-          trailColor="#d9dadc"
+          color="#8B5CF6"
+          trailColor="#28243A"
           duration={7}
           direction="clockwise"
           stars={1}
@@ -283,18 +283,18 @@ export default function Navbar() {
           hover="none"
           sparkle
           clickPulse={false}
-          theme="dark"
-          backgroundColor="rgba(43, 45, 49, 0.9)"
-          textColor="#D9DADC"
+          theme="light"
+          backgroundColor="rgba(249, 248, 255, 0.9)"
+          textColor="#28243A"
           borderColor={
             mobileOpen
-              ? "rgba(77, 159, 255, 0.3)"
-              : "rgba(217, 218, 220, 0.12)"
+              ? "rgba(139, 92, 246, 0.3)"
+              : "rgba(40, 36, 58, 0.12)"
           }
           className={`
             flex md:hidden flex-col items-stretch justify-start gap-0 p-0
             pointer-events-auto backdrop-blur-xl
-            shadow-[0_14px_40px_rgba(0,0,0,0.5),0_0_24px_rgba(77,159,255,0.08)]
+            shadow-[0_14px_40px_rgba(40,36,58,0.14),0_0_24px_rgba(139,92,246,0.1)]
             ${
               mobileOpen
                 ? "w-[min(calc(100vw-24px),380px)]"

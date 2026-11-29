@@ -2,15 +2,15 @@
 
 /* ===== Design Tokens (Custom Theme) ===== */
 @theme {
-  --color-bg-primary: #2B2D31;
-  --color-text-primary: #D9DADC;
-  --color-accent: #4D9FFF;
+  --color-bg-primary: #F9F8FF;
+  --color-text-primary: #28243A;
+  --color-accent: #8B5CF6;
 
   /* Derived colors */
-  --color-surface-card: color-mix(in srgb, #D9DADC 6%, transparent);
-  --color-border-subtle: color-mix(in srgb, #D9DADC 12%, transparent);
-  --color-text-secondary: color-mix(in srgb, #D9DADC 67%, transparent);
-  --color-glow-accent: color-mix(in srgb, #4D9FFF 25%, transparent);
+  --color-surface-card: color-mix(in srgb, #28243A 5%, transparent);
+  --color-border-subtle: color-mix(in srgb, #28243A 12%, transparent);
+  --color-text-secondary: color-mix(in srgb, #28243A 67%, transparent);
+  --color-glow-accent: color-mix(in srgb, #8B5CF6 25%, transparent);
 
   /* Typography */
   --font-heading: "Space Grotesk", sans-serif;
@@ -69,7 +69,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    color-mix(in srgb, #D9DADC 8%, transparent) 50%,
+    color-mix(in srgb, #28243A 8%, transparent) 50%,
     transparent 100%
   );
   animation: shimmer 1.5s ease-in-out infinite;

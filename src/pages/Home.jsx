@@ -2,17 +2,21 @@ import Hero from "../components/sections/Hero"
 import About from "../components/sections/About"
 import Projects from "../components/sections/Projects"
 import Contact from "../components/sections/Contact"
-import ParallaxSection from "../components/layout/ParallaxSection"
+import StickySection from "../components/layout/StickySection"
+import SectionReveal from "../components/layout/SectionReveal"
+import SectionDivider from "../components/layout/SectionDivider"
 import useSEO from "../hooks/useSEO"
 
 /**
  * Home — Halaman utama (/).
  *
  * Layout:
- *  - Hero (parallax GSAP saat scroll)
- *  - About (parallax GSAP)
- *  - Projects (parallax GSAP)
- *  - Contact (parallax GSAP)
+ *  - Hero (parallax scroll-away)
+ *  - About (sticky overlap + reveal dari bawah)
+ *  - Divider animasi
+ *  - Projects (sticky overlap + reveal dari kanan)
+ *  - Divider animasi
+ *  - Contact (sticky overlap terakhir + reveal dari bawah)
  */
 export default function Home() {
   useSEO(
@@ -24,17 +28,25 @@ export default function Home() {
     <main>
       <Hero />
 
-      <ParallaxSection speed={0.45}>
-        <About />
-      </ParallaxSection>
+      <StickySection index={0} roundedTop>
+        <SectionReveal direction="up" offset={80}>
+          <About />
+        </SectionReveal>
+      </StickySection>
 
-      <ParallaxSection speed={0.45}>
-        <Projects />
-      </ParallaxSection>
+      <StickySection index={1} roundedTop>
+        <SectionDivider />
+        <SectionReveal direction="up" offset={60}>
+          <Projects />
+        </SectionReveal>
+      </StickySection>
 
-      <ParallaxSection speed={0.35}>
-        <Contact />
-      </ParallaxSection>
+      <StickySection index={2} roundedTop isLast>
+        <SectionDivider />
+        <SectionReveal direction="up" offset={60}>
+          <Contact />
+        </SectionReveal>
+      </StickySection>
     </main>
   )
 }

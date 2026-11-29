@@ -84,10 +84,10 @@ export default function About() {
                   shape="dot"
                   cellSize={6}
                   angle={63}
-                  inkColor="#d9dadc"
-                  paperColor="#2b2d31"
+                  inkColor="#28243A"
+                  paperColor="#F9F8FF"
                   revealRadius={160}
-                  accentColor="#4d9fff"
+                  accentColor="#8B5CF6"
                   reverse
                   className="w-full h-full"
                 />
