@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import MaskedText from "../ui/MaskedText"
-import TechText from "../ui/TechText"
+import MaskedHeading from "../ui/MaskedHeading"
 import Button from "../ui/Button"
 import MagneticWrap from "../ui/MagneticWrap"
 import ScrollIndicator from "../ui/ScrollIndicator"
@@ -48,38 +48,27 @@ export default function Hero() {
         }
       >
 
-        {/* Nama — TechText interaktif */}
-        <h1 className="w-full relative h-[150px] sm:h-[200px] md:h-[260px] lg:h-[300px]">
-          <TechText
-            text="VERRY ADRIAN"
-            fontWeight={600}
-            fontSize={150}
-            reveal="letter"
-            dashLength={4}
-            dashGap={2}
-            specks={15}
-            intro="type"
-            introDuration={2}
-            clickKick
-            guides={false}
-            fontFamily=""
-            letterSpacing={-0.05}
-            accentColor="#171717"
-            reach={200}
-            softness={0.7}
-            lineStyle="dashed"
-            strokeWidth={1.5}
-            speed={1}
-            bounce={0.3}
-            selection
-            labels
-            color="#B89552"
-            align="center"
-            draggable
-            sweep
-            className="font-heading"
-          />
-        </h1>
+        {/* Nama — MaskedHeading interaktif */}
+        <MaskedHeading
+          text="VERRY ADRIAN"
+          tag="h1"
+          mediaType="image"
+          src="/images/port.jpeg"
+          fillScale={1.3}
+          parallax={34}
+          reveal="scale"
+          trigger="mount"
+          spotlight
+          spotlightRadius={200}
+          outline
+          drift={10}
+          hoverZoom={0.06}
+          outlineWidth={0.5}
+          weight={800}
+          tracking={-0.04}
+          tint="#b89552"
+          className="font-heading"
+        />
 
         {/* Peran — masking text, warna aksen */}
         <MaskedText

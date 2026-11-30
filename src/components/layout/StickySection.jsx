@@ -24,7 +24,7 @@ export default function StickySection({
   isLast = false,
   className = "",
   roundedTop = true,
-  accent = "#4d9fff",
+  accent = "#ff4d4dff",
 }) {
   const sectionRef = useRef(null)
   const prefersReduced = useReducedMotion()

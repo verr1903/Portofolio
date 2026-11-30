@@ -12,7 +12,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
  * Props:
  *  - accent: warna aksen (default: #4d9fff)
  */
-export default function SectionDivider({ accent = "#4d9fff" }) {
+export default function SectionDivider({ accent = "#B89552" }) {
   const ref = useRef(null)
   const prefersReduced = useReducedMotion()
 

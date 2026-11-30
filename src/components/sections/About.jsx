@@ -42,7 +42,7 @@ export default function About() {
   return (
     <section
       id="tentang"
-      className="relative bg-bg-primary py-24 md:py-32 px-6 md:px-12"
+      className="relative bg-bg-primary pt-12 md:pt-1 pb-1 md:pb-12 px-6 md:px-12"
     >
       <div className="mx-auto max-w-[1200px]">
         {/* Section heading */}

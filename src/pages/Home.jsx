@@ -1,4 +1,5 @@
 import Hero from "../components/sections/Hero"
+import ParallaxPortrait from "../components/sections/ParallaxPortrait"
 import About from "../components/sections/About"
 import Projects from "../components/sections/Projects"
 import Contact from "../components/sections/Contact"
@@ -28,7 +29,11 @@ export default function Home() {
     <main>
       <Hero />
 
+      {/* Parallax portrait — transisi visual antara Hero dan About */}
+      <ParallaxPortrait />
+
       <StickySection index={0} roundedTop>
+         <SectionDivider />
         <SectionReveal direction="up" offset={80}>
           <About />
         </SectionReveal>
