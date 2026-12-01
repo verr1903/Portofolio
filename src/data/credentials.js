@@ -3,6 +3,7 @@
 const credentials = [
   {
     id: "ccnav7-srwe",
+    category: "Jaringan",
     title: "CCNAv7: Switching, Routing, and Wireless Essentials (SRWE)",
     issuer: "Cisco Networking Academy",
     image: "/images/kredensial/CCNAv7-SRWE.webp",
@@ -14,6 +15,7 @@ const credentials = [
   },
   {
     id: "cybersecurity-essentials",
+    category: "Keamanan Siber",
     title: "Cybersecurity Essentials",
     issuer: "Cisco Networking Academy",
     image: "/images/kredensial/Cybersecurity Essentials.webp",
@@ -25,6 +27,7 @@ const credentials = [
   },
   {
     id: "ehe",
+    category: "Keamanan Siber",
     title: "Ethical Hacking Essentials (EHE)",
     issuer: "EC-Council",
     image: "/images/kredensial/EHE.webp",
@@ -36,6 +39,7 @@ const credentials = [
   },
   {
     id: "ibm-data-classification-summarization",
+    category: "AI & Bahasa",
     title: "Data Classification and Summarization Using IBM Granite",
     issuer: "IBM SkillsBuild",
     image: "/images/kredensial/IBM - data classification and summarization.webp",
@@ -47,6 +51,7 @@ const credentials = [
   },
   {
     id: "mtcna",
+    category: "Jaringan",
     title: "MikroTik Certified Network Associate (MTCNA)",
     issuer: "MikroTik",
     image: "/images/kredensial/MTCNA.webp",
@@ -58,6 +63,7 @@ const credentials = [
   },
   {
     id: "nde",
+    category: "Keamanan Siber",
     title: "Network Defense Essentials (NDE)",
     issuer: "EC-Council",
     image: "/images/kredensial/NDE.webp",
@@ -69,6 +75,7 @@ const credentials = [
   },
   {
     id: "toefl-prediction",
+    category: "AI & Bahasa",
     title: "TOEFL Prediction Test (Skor 543)",
     issuer: "Language Training Institution",
     image: "/images/kredensial/Sertifikat_Toefl.webp",
@@ -80,6 +87,7 @@ const credentials = [
   },
   {
     id: "transkrip-nilai-akademik",
+    category: "Akademik",
     title: "Transkrip Nilai Akademik — D4 Teknik Informatika",
     issuer: "Politeknik Caltex Riau",
     image: "/images/kredensial/Transkrip_VerryAdrian.webp",

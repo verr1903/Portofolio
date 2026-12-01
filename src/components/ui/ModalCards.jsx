@@ -1,38 +1,372 @@
-import { useEffect, useId, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Award, Maximize2, X } from "lucide-react"
+import {
+  Award,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react"
 import ImageWithSkeleton from "./ImageWithSkeleton"
 import Chip from "./Chip"
 import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 
 const easeSmooth = [0.22, 1, 0.36, 1]
+const MIN_ZOOM = 1
+const MAX_ZOOM = 3
+const ZOOM_STEP = 0.4
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value))
+}
 
 /**
- * ModalCards — Grid card yang dapat diklik dan mengembang (expand)
- * menjadi modal layar penuh menggunakan Framer Motion shared layoutId.
- *
- * Props:
- *  - items: Array<{
- *      id: string,
- *      title: string,
- *      issuer: string,
- *      image: string,
- *      shortDescription: string,
- *      description: string,
- *      topics?: string[]
- *    }>
+ * CredentialCard — Card individual dengan efek pointer spotlight,
+ * preview gambar penuh tanpa terpotong (object-contain), dan animasi hover halus.
+ */
+function CredentialCard({ item, index, onOpen, prefersReduced }) {
+  const cardRef = useRef(null)
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, visible: false })
+
+  const handleMouseMove = (e) => {
+    if (prefersReduced || !cardRef.current) return
+    const rect = cardRef.current.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    setSpotlight({ x, y, visible: true })
+  }
+
+  return (
+    <motion.button
+      ref={cardRef}
+      type="button"
+      layout={!prefersReduced}
+      onClick={onOpen}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, visible: false }))}
+      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+      transition={{
+        duration: prefersReduced ? 0.01 : 0.45,
+        ease: easeSmooth,
+        delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.3),
+      }}
+      whileHover={prefersReduced ? undefined : { y: -6 }}
+      whileTap={prefersReduced ? undefined : { scale: 0.985 }}
+      aria-label={`Buka detail kredensial ${item.title}`}
+      className="group relative text-left rounded-2xl overflow-hidden bg-surface-card border border-border-subtle
+                 hover:border-accent/45 hover:shadow-[0_14px_38px_rgba(23,23,23,0.08),0_0_28px_rgba(184,149,82,0.14)]
+                 transition-all duration-300 cursor-pointer flex flex-col
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      {/* Pointer-tracking gold spotlight */}
+      {!prefersReduced && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+          style={{
+            opacity: spotlight.visible ? 1 : 0,
+            background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, rgba(184, 149, 82, 0.12), transparent 65%)`,
+          }}
+        />
+      )}
+
+      {/* Garis aksen tipis di bagian atas saat hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] z-20 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-500"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, var(--color-accent), transparent)",
+        }}
+      />
+
+      {/* Preview gambar utuh (tanpa terpotong) */}
+      <div className="relative w-full bg-bg-primary/80 border-b border-border-subtle p-3">
+        <div className="relative rounded-xl overflow-hidden bg-white shadow-[inset_0_0_0_1px_rgba(23,23,23,0.05)]">
+          <ImageWithSkeleton
+            src={item.image}
+            alt={`Sertifikat ${item.title}`}
+            aspectRatio="16/11"
+            className="w-full"
+            imgClassName="!object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+
+        {/* Badge nomor urut */}
+        <span
+          className="absolute top-5 left-5 z-20 px-2 py-0.5 rounded-full text-[11px] font-medium
+                     bg-bg-primary/90 text-text-secondary border border-border-subtle backdrop-blur-sm"
+          aria-hidden="true"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        {/* Hint icon */}
+        <span
+          className="absolute top-5 right-5 z-20 flex items-center justify-center w-8 h-8 rounded-full
+                     bg-bg-primary/95 text-text-primary border border-border-subtle shadow-sm backdrop-blur-sm
+                     opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200"
+          aria-hidden="true"
+        >
+          <ZoomIn size={14} className="text-accent" />
+        </span>
+      </div>
+
+      {/* Ringkasan */}
+      <div className="relative z-10 p-5 flex-1 flex flex-col">
+        <div className="flex items-center gap-1.5 text-xs font-medium text-accent mb-2">
+          <Award size={14} className="shrink-0" />
+          <span className="truncate">{item.issuer}</span>
+        </div>
+
+        <h3 className="font-heading font-semibold text-base md:text-lg text-text-primary mb-2 line-clamp-2 group-hover:text-accent transition-colors duration-300">
+          {item.title}
+        </h3>
+
+        <p className="text-text-secondary text-sm leading-relaxed line-clamp-2 mb-4">
+          {item.shortDescription}
+        </p>
+
+        <div className="mt-auto pt-3 border-t border-border-subtle/70 flex items-center justify-between text-xs font-medium text-text-secondary group-hover:text-accent transition-colors">
+          <span>Lihat Detail</span>
+          <ArrowRight
+            size={14}
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </div>
+      </div>
+    </motion.button>
+  )
+}
+
+/**
+ * ImageZoomViewer — Overlay layar penuh interaktif untuk melihat gambar secara utuh,
+ * mendukung zoom in/out (+/-/scroll/double-click) dan geser (pan/drag) saat di-zoom.
+ */
+function ImageZoomViewer({ item, onClose, prefersReduced }) {
+  const [zoom, setZoom] = useState(1)
+  const [pan, setPan] = useState({ x: 0, y: 0 })
+  const [dragging, setDragging] = useState(false)
+  const dragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 })
+
+  const updateZoom = useCallback((nextZoom) => {
+    const clamped = Number(clamp(nextZoom, MIN_ZOOM, MAX_ZOOM).toFixed(2))
+    setZoom(clamped)
+    if (clamped <= 1) {
+      setPan({ x: 0, y: 0 })
+    }
+  }, [])
+
+  const handleWheel = (e) => {
+    const delta = e.deltaY < 0 ? 0.2 : -0.2
+    updateZoom(zoom + delta)
+  }
+
+  const handlePointerDown = (e) => {
+    if (zoom <= 1) return
+    e.preventDefault()
+    setDragging(true)
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: pan.x,
+      panY: pan.y,
+    }
+  }
+
+  const handlePointerMove = (e) => {
+    if (!dragging) return
+    const dx = e.clientX - dragStartRef.current.x
+    const dy = e.clientY - dragStartRef.current.y
+    setPan({
+      x: dragStartRef.current.panX + dx,
+      y: dragStartRef.current.panY + dy,
+    })
+  }
+
+  const handlePointerUp = () => {
+    setDragging(false)
+  }
+
+  const handleDoubleClick = () => {
+    updateZoom(zoom > 1 ? 1 : 2)
+  }
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[70] flex flex-col bg-black/92 backdrop-blur-md select-none"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: prefersReduced ? 0.01 : 0.2 }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Zoom gambar ${item.title}`}
+      onClick={() => {
+        if (zoom <= 1) onClose()
+      }}
+    >
+      {/* Toolbar atas */}
+      <div
+        className="relative z-20 flex items-center justify-between gap-4 px-4 md:px-8 py-3.5 border-b border-white/10 bg-black/50 text-white"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="min-w-0">
+          <p className="text-xs text-[#B89552] font-medium truncate">
+            {item.issuer}
+          </p>
+          <h4 className="font-heading font-semibold text-sm md:text-base truncate">
+            {item.title}
+          </h4>
+        </div>
+
+        {/* Kontrol Zoom */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => updateZoom(zoom - ZOOM_STEP)}
+            disabled={zoom <= MIN_ZOOM}
+            aria-label="Perkecil gambar"
+            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <ZoomOut size={16} />
+          </button>
+
+          <span className="min-w-[54px] text-center text-xs font-medium tabular-nums">
+            {Math.round(zoom * 100)}%
+          </span>
+
+          <button
+            type="button"
+            onClick={() => updateZoom(zoom + ZOOM_STEP)}
+            disabled={zoom >= MAX_ZOOM}
+            aria-label="Perbesar gambar"
+            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <ZoomIn size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => updateZoom(1)}
+            disabled={zoom === 1 && pan.x === 0 && pan.y === 0}
+            aria-label="Reset zoom"
+            title="Reset ke 100%"
+            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <RotateCcw size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup mode zoom"
+            className="ml-1 p-2 rounded-lg border border-white/15 bg-white/10 hover:bg-[#B89552] hover:border-[#B89552] hover:text-black transition-colors cursor-pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Area Kanvas Gambar */}
+      <div
+        className={`relative flex-1 flex items-center justify-center overflow-hidden p-4 md:p-8 ${
+          zoom > 1
+            ? dragging
+              ? "cursor-grabbing"
+              : "cursor-grab"
+            : "cursor-zoom-in"
+        }`}
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onDoubleClick={(e) => {
+          e.stopPropagation()
+          handleDoubleClick()
+        }}
+        onClick={(e) => {
+          e.stopPropagation()
+          if (zoom === 1) updateZoom(1.8)
+        }}
+      >
+        <motion.img
+          src={item.image}
+          alt={`Sertifikat ${item.title}`}
+          draggable={false}
+          initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
+          animate={{
+            opacity: 1,
+            scale: zoom,
+            x: pan.x,
+            y: pan.y,
+          }}
+          transition={
+            dragging
+              ? { duration: 0 }
+              : { type: "spring", stiffness: 280, damping: 28 }
+          }
+          className="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
+        />
+      </div>
+
+      {/* Petunjuk singkat di bawah */}
+      <div
+        className="relative z-20 px-4 py-2.5 text-center text-[11px] md:text-xs text-white/65 border-t border-white/10 bg-black/50"
+        onClick={(e) => e.stopPropagation()}
+      >
+        Klik atau scroll untuk zoom • Geser gambar saat diperbesar • Tekan{" "}
+        <span className="text-white font-medium">Esc</span> untuk kembali
+      </div>
+    </motion.div>
+  )
+}
+
+/**
+ * ModalCards — Grid card kredensial yang membuka modal detail (gambar utuh + deskripsi),
+ * dan klik gambar di dalam modal membuka viewer layar penuh dengan fitur zoom & pan.
  */
 export default function ModalCards({ items = [] }) {
-  const [activeItem, setActiveItem] = useState(null)
-  const layoutPrefix = useId()
+  const [activeIndex, setActiveIndex] = useState(null)
+  const [isZoomed, setIsZoomed] = useState(false)
   const prefersReduced = useReducedMotionSafe()
 
-  // Tutup modal dengan tombol Escape & kunci scroll body saat modal terbuka
+  const activeItem = activeIndex !== null ? items[activeIndex] ?? null : null
+
+  // Reset active index jika daftar item berubah akibat filter
   useEffect(() => {
-    if (!activeItem) return undefined
+    setActiveIndex(null)
+    setIsZoomed(false)
+  }, [items])
+
+  // Keyboard navigation & kunci scroll body saat modal terbuka
+  useEffect(() => {
+    if (activeIndex === null) return undefined
 
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setActiveItem(null)
+      if (e.key === "Escape") {
+        if (isZoomed) {
+          setIsZoomed(false)
+        } else {
+          setActiveIndex(null)
+        }
+      } else if (!isZoomed && items.length > 1) {
+        if (e.key === "ArrowRight") {
+          setActiveIndex((prev) =>
+            prev !== null ? (prev + 1) % items.length : null
+          )
+        } else if (e.key === "ArrowLeft") {
+          setActiveIndex((prev) =>
+            prev !== null ? (prev - 1 + items.length) % items.length : null
+          )
+        }
+      }
     }
 
     const prevOverflow = document.body.style.overflow
@@ -43,165 +377,193 @@ export default function ModalCards({ items = [] }) {
       document.body.style.overflow = prevOverflow
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [activeItem])
+  }, [activeIndex, isZoomed, items.length])
 
-  const springTransition = prefersReduced
+  const modalTransition = prefersReduced
     ? { duration: 0.01 }
-    : { type: "spring", stiffness: 320, damping: 30 }
+    : { type: "spring", stiffness: 320, damping: 28 }
 
   return (
     <>
       {/* Grid Card */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        {items.map((item, i) => {
-          const cardLayoutId = prefersReduced
-            ? undefined
-            : `${layoutPrefix}-card-${item.id}`
-          const imageLayoutId = prefersReduced
-            ? undefined
-            : `${layoutPrefix}-image-${item.id}`
-
-          return (
-            <motion.button
+      <motion.div
+        layout={!prefersReduced}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+      >
+        <AnimatePresence mode="popLayout">
+          {items.map((item, i) => (
+            <CredentialCard
               key={item.id}
-              type="button"
-              layoutId={cardLayoutId}
-              onClick={() => setActiveItem(item)}
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.55,
-                ease: easeSmooth,
-                delay: i * 0.06,
+              item={item}
+              index={i}
+              prefersReduced={prefersReduced}
+              onOpen={() => {
+                setActiveIndex(i)
+                setIsZoomed(false)
               }}
-              whileHover={prefersReduced ? undefined : { y: -6 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              aria-label={`Buka detail kredensial ${item.title}`}
-              className="group text-left rounded-2xl overflow-hidden bg-surface-card border border-border-subtle
-                         hover:border-accent/40 hover:shadow-[0_0_30px_rgba(184,149,82,0.16)]
-                         transition-colors duration-300 cursor-pointer flex flex-col
-                         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {/* Gambar sertifikat */}
-              <motion.div
-                layoutId={imageLayoutId}
-                transition={springTransition}
-                className="relative w-full overflow-hidden border-b border-border-subtle bg-bg-primary"
-              >
-                <ImageWithSkeleton
-                  src={item.image}
-                  alt={`Sertifikat ${item.title}`}
-                  aspectRatio="16/11"
-                  className="w-full"
-                  imgClassName="transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-                <span
-                  className="absolute top-3 right-3 z-20 flex items-center justify-center w-8 h-8 rounded-full
-                             bg-bg-primary/90 text-text-primary border border-border-subtle backdrop-blur-sm
-                             opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  aria-hidden="true"
-                >
-                  <Maximize2 size={14} />
-                </span>
-              </motion.div>
+            />
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
-              {/* Ringkasan */}
-              <div className="p-5 flex-1 flex flex-col">
-                <div className="flex items-center gap-1.5 text-xs font-medium text-accent mb-2">
-                  <Award size={14} className="shrink-0" />
-                  <span className="truncate">{item.issuer}</span>
-                </div>
-                <h3 className="font-heading font-semibold text-base md:text-lg text-text-primary mb-2 line-clamp-2">
-                  {item.title}
-                </h3>
-                <p className="text-text-secondary text-sm leading-relaxed line-clamp-2 mt-auto">
-                  {item.shortDescription}
-                </p>
-              </div>
-            </motion.button>
-          )
-        })}
-      </div>
-
-      {/* Full-Screen Expandable Modal */}
+      {/* Layer 1: Detail Modal (Gambar utuh + Deskripsi) */}
       <AnimatePresence>
         {activeItem && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReduced ? 0.01 : 0.25 }}
-            onClick={() => setActiveItem(null)}
+            transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
+            onClick={() => setActiveIndex(null)}
             role="dialog"
             aria-modal="true"
             aria-label={activeItem.title}
           >
             <motion.div
-              layoutId={
-                prefersReduced
-                  ? undefined
-                  : `${layoutPrefix}-card-${activeItem.id}`
+              key={activeItem.id}
+              initial={
+                prefersReduced ? false : { opacity: 0, scale: 0.94, y: 20 }
               }
-              transition={springTransition}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }
+              }
+              transition={modalTransition}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl my-auto rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl"
+              className="relative w-full max-w-5xl my-auto rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl"
             >
               {/* Tombol tutup */}
               <button
                 type="button"
-                onClick={() => setActiveItem(null)}
+                onClick={() => setActiveIndex(null)}
                 aria-label="Tutup detail kredensial"
                 className="absolute top-4 right-4 z-30 flex items-center justify-center w-10 h-10 rounded-full
-                           bg-bg-primary/90 text-text-primary border border-border-subtle backdrop-blur-md
+                           bg-bg-primary/95 text-text-primary border border-border-subtle shadow-sm backdrop-blur-md
                            hover:border-accent hover:text-accent transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
 
-              {/* Gambar sertifikat ukuran penuh */}
-              <motion.div
-                layoutId={
-                  prefersReduced
-                    ? undefined
-                    : `${layoutPrefix}-image-${activeItem.id}`
-                }
-                transition={springTransition}
-                className="w-full bg-surface-card border-b border-border-subtle"
-              >
-                <img
-                  src={activeItem.image}
-                  alt={`Sertifikat ${activeItem.title}`}
-                  className="w-full max-h-[60vh] object-contain mx-auto p-3 md:p-6"
-                />
-              </motion.div>
+              {/* Konten 2 Kolom di Desktop */}
+              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr]">
+                {/* Kolom Kiri: Gambar Sertifikat Utuh (klik untuk zoom) */}
+                <div className="bg-surface-card border-b lg:border-b-0 lg:border-r border-border-subtle p-4 md:p-6 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setIsZoomed(true)}
+                    aria-label={`Perbesar dan zoom sertifikat ${activeItem.title}`}
+                    className="group/img relative w-full h-full flex items-center justify-center rounded-2xl bg-white
+                               border border-border-subtle/80 p-3 md:p-4 cursor-zoom-in overflow-hidden
+                               hover:border-accent/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <img
+                      src={activeItem.image}
+                      alt={`Sertifikat ${activeItem.title}`}
+                      className="w-full max-h-[48vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
+                    />
 
-              {/* Detail deskripsi kredensial */}
-              <div className="p-6 md:p-8">
-                <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-accent mb-2">
-                  <Award size={16} />
-                  <span>{activeItem.issuer}</span>
+                    {/* Pill petunjuk zoom */}
+                    <span
+                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
+                                 bg-bg-primary/95 text-text-primary border border-border-subtle shadow-md backdrop-blur-sm
+                                 group-hover/img:border-accent group-hover/img:text-accent transition-colors"
+                    >
+                      <ZoomIn size={14} className="text-accent" />
+                      <span>Klik untuk perbesar &amp; zoom</span>
+                    </span>
+                  </button>
                 </div>
 
-                <h3 className="font-heading font-bold text-2xl md:text-3xl text-text-primary mb-3">
-                  {activeItem.title}
-                </h3>
+                {/* Kolom Kanan: Deskripsi Lengkap & Navigasi */}
+                <div className="p-6 md:p-8 flex flex-col justify-between max-h-[80vh] overflow-y-auto">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-accent mb-2.5 pr-10">
+                      <Award size={16} className="shrink-0" />
+                      <span>{activeItem.issuer}</span>
+                    </div>
 
-                <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-6">
-                  {activeItem.description}
-                </p>
+                    <h3 className="font-heading font-bold text-xl md:text-2xl lg:text-3xl text-text-primary mb-4 leading-snug">
+                      {activeItem.title}
+                    </h3>
 
-                {activeItem.topics && activeItem.topics.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {activeItem.topics.map((topic) => (
-                      <Chip key={topic}>{topic}</Chip>
-                    ))}
+                    <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-6">
+                      {activeItem.description}
+                    </p>
+
+                    {activeItem.topics && activeItem.topics.length > 0 && (
+                      <div className="mb-6">
+                        <p className="text-xs uppercase tracking-wider text-text-secondary font-medium mb-2.5">
+                          Kompetensi &amp; Topik
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {activeItem.topics.map((topic) => (
+                            <Chip key={topic}>{topic}</Chip>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                )}
+
+                  {/* Aksi & Navigasi antar kredensial */}
+                  <div className="pt-5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setIsZoomed(true)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
+                                 bg-accent text-bg-primary hover:opacity-90 transition-opacity cursor-pointer"
+                    >
+                      <ZoomIn size={15} />
+                      <span>Lihat Full &amp; Zoom</span>
+                    </button>
+
+                    {items.length > 1 && (
+                      <div className="flex items-center gap-2 ml-auto">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveIndex(
+                              (activeIndex - 1 + items.length) % items.length
+                            )
+                          }
+                          aria-label="Kredensial sebelumnya"
+                          className="p-2 rounded-xl border border-border-subtle bg-surface-card text-text-primary
+                                     hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft size={16} />
+                        </button>
+                        <span className="text-xs text-text-secondary tabular-nums min-w-[42px] text-center">
+                          {activeIndex + 1} / {items.length}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveIndex((activeIndex + 1) % items.length)
+                          }
+                          aria-label="Kredensial berikutnya"
+                          className="p-2 rounded-xl border border-border-subtle bg-surface-card text-text-primary
+                                     hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                        >
+                          <ChevronRight size={16} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </motion.div>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Layer 2: Full-Screen Interactive Zoom Viewer */}
+      <AnimatePresence>
+        {activeItem && isZoomed && (
+          <ImageZoomViewer
+            item={activeItem}
+            prefersReduced={prefersReduced}
+            onClose={() => setIsZoomed(false)}
+          />
         )}
       </AnimatePresence>
     </>
