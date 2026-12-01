@@ -79,12 +79,84 @@ const projects = [
     liveUrl: "",
   },
   {
-    slug: "website-pondok-pesantren-abudarda",
-    title: "Website Resmi & Sistem PSB Pondok Pesantren Abu AdDarda",
+    slug: "simopu-monitoring-material",
+    title: "SiMoPu — Sistem Monitoring & Inventaris Material",
     shortDescription:
-      "Website resmi dan sistem Penerimaan Santri Baru (PSB) online berbasis Laravel 11 untuk Pondok Pesantren Abu AdDarda Pekanbaru dalam program PKM.",
+      "Aplikasi web berbasis Laravel 12 untuk pengelolaan stok material, pencatatan penerimaan dan pengeluaran per unit, realisasi dengan verifikasi QR Code, serta ekspor laporan Excel.",
     summary:
-      "Aplikasi web resmi Pondok Pesantren Abu AdDarda Pekanbaru yang dibangun menggunakan Laravel 11 sebagai bagian dari Program Pengabdian kepada Masyarakat (PKM). Sistem ini menghadirkan portal informasi publik pesantren, alur Penerimaan Santri Baru (PSB) secara online dengan dukungan ekspor/impor Excel, modul kantin, serta dashboard admin berbasis multi-role.",
+      "SiMoPu adalah aplikasi web manajemen dan monitoring inventaris material yang dibangun menggunakan Laravel 12. Sistem ini mendigitalisasi alur pencatatan stok material, penerimaan barang masuk, pengajuan dan realisasi pengeluaran antar unit, pelacakan status melalui pemindaian QR Code, notifikasi internal, hingga ekspor laporan stok ke format Excel.",
+    problems: [
+      {
+        title: "Pelacakan stok dan arus material antar unit kurang terintegrasi",
+        description:
+          "Pencatatan data material, barang masuk (penerimaan), dan barang keluar (pengeluaran) secara terpisah menyulitkan pemantauan ketersediaan stok secara cepat dan akurat.",
+      },
+      {
+        title: "Proses verifikasi dan realisasi pengeluaran masih manual",
+        description:
+          "Pengajuan pengeluaran material membutuhkan kontrol status dan bukti cetak realisasi yang mudah diverifikasi di lapangan tanpa harus mencocokkan dokumen fisik secara manual.",
+      },
+      {
+        title: "Rekapitulasi laporan periodik membutuhkan waktu lama",
+        description:
+          "Penyusunan laporan bulanan atau tahunan stok material untuk kebutuhan evaluasi membutuhkan agregasi data otomatis agar siap diunduh dan dibagikan.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami merancang sistem monitoring inventaris terpusat berbasis Laravel 12 dengan beberapa modul utama:",
+      items: [
+        {
+          title: "Dashboard Analitik & Ekspor Laporan Excel",
+          description:
+            "Menampilkan ringkasan kondisi material, grafik data tahunan per tahun pilihan, serta fitur ekspor laporan stok material ke Excel menggunakan Maatwebsite Excel.",
+        },
+        {
+          title: "Manajemen Material, Penerimaan & Pengeluaran",
+          description:
+            "Menyediakan pengelolaan master data material, pencatatan penerimaan barang masuk, serta pengajuan dan pembaruan status pengeluaran material berdasarkan unit terkait.",
+        },
+        {
+          title: "Realisasi Pengeluaran, Cetak Dokumen & Scan QR Code",
+          description:
+            "Mendukung pencatatan realisasi pengeluaran, cetak dokumen realisasi satuan maupun massal (print multiple), serta pembaruan status otomatis melalui pemindaian QR Code.",
+        },
+        {
+          title: "Notifikasi & Manajemen Pengguna",
+          description:
+            "Dilengkapi sistem notifikasi aktivitas dengan fitur tandai sudah dibaca, pengelolaan akun pengguna (kelola user), serta pembaruan profil.",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 12",
+      "PHP 8.2",
+      "Blade",
+      "Tailwind CSS 4",
+      "MySQL",
+      "Maatwebsite Excel",
+      "Simple QRCode",
+      "PHPWord",
+      "Vite",
+    ],
+    role: "Full-stack Web Developer",
+    year: "2025",
+    thumbnail: "",
+    media: [
+      // Taruh gambar/video hasil project di: public/images/projects/simopu/
+      // Contoh:
+      // { type: "image", src: "/images/projects/simopu/dashboard.webp", caption: "Dashboard SiMoPu" },
+    ],
+    githubUrl: "https://github.com/verr1903/SiMoPu",
+    liveUrl: "",
+  },
+  {
+    slug: "website-pondok-pesantren-abudarda",
+    title: "Website & Sistem PSB Pondok Pesantren Abu AdDarda",
+    shortDescription:
+      "Website dan sistem Penerimaan Santri Baru (PSB) online berbasis Laravel 11 untuk Pondok Pesantren Abu AdDarda Pekanbaru dalam program PKM.",
+    summary:
+      "Aplikasi web Pondok Pesantren Abu AdDarda Pekanbaru yang dibangun menggunakan Laravel 11 sebagai bagian dari Program Pengabdian kepada Masyarakat (PKM). Sistem ini menghadirkan portal informasi publik pesantren, alur Penerimaan Santri Baru (PSB) secara online dengan dukungan ekspor/impor Excel, modul kantin, serta dashboard admin berbasis multi-role.",
     problems: [
       {
         title: "Akses informasi pesantren yang masih terbatas",
@@ -133,18 +205,24 @@ const projects = [
       "PHP 8.2",
       "Blade",
       "Bootstrap 5",
-      "Sass",
       "MySQL",
       "Maatwebsite Excel",
       "Vite",
     ],
     role: "Full-stack Web Developer (PKM)",
     year: "2024",
-    thumbnail: "",
+    thumbnail: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
     media: [
-      // Taruh gambar/video hasil project di: public/images/projects/website-pondok-pesantren-abudarda/
-      // Contoh:
-      // { type: "image", src: "/images/projects/website-pondok-pesantren-abudarda/1.webp", caption: "Halaman Beranda" },
+      {
+        type: "images",
+        src: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
+        caption: "Tampilan Website",
+      },
+      {
+        type: "images",
+        src: "/images/projects/website-pondok-pesantren-abudarda/1748276938668.webp",
+        caption: "Hak Cipta",
+      },
     ],
     githubUrl: "https://github.com/verr1903/abudarda",
     liveUrl: "",
