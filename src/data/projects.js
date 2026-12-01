@@ -1,5 +1,84 @@
 const projects = [
   {
+    slug: "simopu-monitoring-material",
+    title: "SiMoPu — Sistem Monitoring & Inventaris Material",
+    shortDescription:
+      "Aplikasi web berbasis Laravel 12 untuk pengelolaan stok material, pencatatan penerimaan dan pengeluaran per unit, realisasi dengan verifikasi QR Code, serta ekspor laporan Excel.",
+    summary:
+      "SiMoPu adalah aplikasi web manajemen dan monitoring inventaris material pupuk untuk PTPN IV Regional III yang dibangun menggunakan Laravel 12. Sistem ini mendigitalisasi alur pencatatan stok material, penerimaan barang masuk, pengajuan dan realisasi pengeluaran antar unit, pelacakan status melalui pemindaian QR Code, notifikasi internal, hingga ekspor laporan stok ke format Excel.",
+    problems: [
+      {
+        title: "Pelacakan stok dan arus material antar unit kurang terintegrasi",
+        description:
+          "Pencatatan data material, barang masuk (penerimaan), dan barang keluar (pengeluaran) secara terpisah menyulitkan pemantauan ketersediaan stok secara cepat dan akurat.",
+      },
+      {
+        title: "Proses verifikasi dan realisasi pengeluaran masih manual",
+        description:
+          "Pengajuan pengeluaran material membutuhkan kontrol status dan bukti cetak realisasi yang mudah diverifikasi di lapangan tanpa harus mencocokkan dokumen fisik secara manual.",
+      },
+      {
+        title: "Rekapitulasi laporan periodik membutuhkan waktu lama",
+        description:
+          "Penyusunan laporan bulanan atau tahunan stok material untuk kebutuhan evaluasi membutuhkan agregasi data otomatis agar siap diunduh dan dibagikan.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami merancang sistem monitoring inventaris terpusat berbasis Laravel 12 dengan beberapa modul utama:",
+      items: [
+        {
+          title: "Dashboard Analitik & Ekspor Laporan Excel",
+          description:
+            "Menampilkan ringkasan kondisi material, grafik data tahunan per tahun pilihan, serta fitur ekspor laporan stok material ke Excel menggunakan Maatwebsite Excel.",
+        },
+        {
+          title: "Manajemen Material, Penerimaan & Pengeluaran",
+          description:
+            "Menyediakan pengelolaan master data material, pencatatan penerimaan barang masuk, serta pengajuan dan pembaruan status pengeluaran material berdasarkan unit terkait.",
+        },
+        {
+          title: "Realisasi Pengeluaran, Cetak Dokumen & Scan QR Code",
+          description:
+            "Mendukung pencatatan realisasi pengeluaran, cetak dokumen realisasi satuan maupun massal (print multiple), serta pembaruan status otomatis melalui pemindaian QR Code.",
+        },
+        {
+          title: "Notifikasi & Manajemen Pengguna",
+          description:
+            "Dilengkapi sistem notifikasi aktivitas dengan fitur tandai sudah dibaca, pengelolaan akun pengguna (kelola user), serta pembaruan profil.",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 12",
+      "PHP 8.2",
+      "Blade",
+      "Tailwind CSS 4",
+      "MySQL",
+      "Maatwebsite Excel",
+      "Simple QRCode",
+      "PHPWord",
+      "Vite",
+    ],
+    role: "Full-stack Web Developer",
+    year: "2025",
+    thumbnail: "/images/projects/simopu/1788543482144.webp",
+    media: [
+      {
+        type: "images",
+        src: "/images/projects/simopu/1788543482144.webp",
+        caption: "Tampilan Dashboard",
+      },
+      {
+        type: "images",
+        src: "/images/projects/simopu/1788543873385.webp",
+        caption: "Tampilan Monitoring",
+      },
+    ],
+    githubUrl: "https://github.com/verr1903/SiMoPu",
+    liveUrl: "",
+  },
+  {
     slug: "deteksi-aktivitas-manusia-cnn",
     title: "Deteksi Aktivitas Manusia Berbasis - (ActScan)",
     shortDescription:
@@ -78,78 +157,7 @@ const projects = [
     githubUrl: "https://github.com/verr1903/ActScan",
     liveUrl: "",
   },
-  {
-    slug: "simopu-monitoring-material",
-    title: "SiMoPu — Sistem Monitoring & Inventaris Material",
-    shortDescription:
-      "Aplikasi web berbasis Laravel 12 untuk pengelolaan stok material, pencatatan penerimaan dan pengeluaran per unit, realisasi dengan verifikasi QR Code, serta ekspor laporan Excel.",
-    summary:
-      "SiMoPu adalah aplikasi web manajemen dan monitoring inventaris material yang dibangun menggunakan Laravel 12. Sistem ini mendigitalisasi alur pencatatan stok material, penerimaan barang masuk, pengajuan dan realisasi pengeluaran antar unit, pelacakan status melalui pemindaian QR Code, notifikasi internal, hingga ekspor laporan stok ke format Excel.",
-    problems: [
-      {
-        title: "Pelacakan stok dan arus material antar unit kurang terintegrasi",
-        description:
-          "Pencatatan data material, barang masuk (penerimaan), dan barang keluar (pengeluaran) secara terpisah menyulitkan pemantauan ketersediaan stok secara cepat dan akurat.",
-      },
-      {
-        title: "Proses verifikasi dan realisasi pengeluaran masih manual",
-        description:
-          "Pengajuan pengeluaran material membutuhkan kontrol status dan bukti cetak realisasi yang mudah diverifikasi di lapangan tanpa harus mencocokkan dokumen fisik secara manual.",
-      },
-      {
-        title: "Rekapitulasi laporan periodik membutuhkan waktu lama",
-        description:
-          "Penyusunan laporan bulanan atau tahunan stok material untuk kebutuhan evaluasi membutuhkan agregasi data otomatis agar siap diunduh dan dibagikan.",
-      },
-    ],
-    solution: {
-      intro:
-        "Kami merancang sistem monitoring inventaris terpusat berbasis Laravel 12 dengan beberapa modul utama:",
-      items: [
-        {
-          title: "Dashboard Analitik & Ekspor Laporan Excel",
-          description:
-            "Menampilkan ringkasan kondisi material, grafik data tahunan per tahun pilihan, serta fitur ekspor laporan stok material ke Excel menggunakan Maatwebsite Excel.",
-        },
-        {
-          title: "Manajemen Material, Penerimaan & Pengeluaran",
-          description:
-            "Menyediakan pengelolaan master data material, pencatatan penerimaan barang masuk, serta pengajuan dan pembaruan status pengeluaran material berdasarkan unit terkait.",
-        },
-        {
-          title: "Realisasi Pengeluaran, Cetak Dokumen & Scan QR Code",
-          description:
-            "Mendukung pencatatan realisasi pengeluaran, cetak dokumen realisasi satuan maupun massal (print multiple), serta pembaruan status otomatis melalui pemindaian QR Code.",
-        },
-        {
-          title: "Notifikasi & Manajemen Pengguna",
-          description:
-            "Dilengkapi sistem notifikasi aktivitas dengan fitur tandai sudah dibaca, pengelolaan akun pengguna (kelola user), serta pembaruan profil.",
-        },
-      ],
-    },
-    techStack: [
-      "Laravel 12",
-      "PHP 8.2",
-      "Blade",
-      "Tailwind CSS 4",
-      "MySQL",
-      "Maatwebsite Excel",
-      "Simple QRCode",
-      "PHPWord",
-      "Vite",
-    ],
-    role: "Full-stack Web Developer",
-    year: "2025",
-    thumbnail: "",
-    media: [
-      // Taruh gambar/video hasil project di: public/images/projects/simopu/
-      // Contoh:
-      // { type: "image", src: "/images/projects/simopu/dashboard.webp", caption: "Dashboard SiMoPu" },
-    ],
-    githubUrl: "https://github.com/verr1903/SiMoPu",
-    liveUrl: "",
-  },
+
   {
     slug: "website-pondok-pesantren-abudarda",
     title: "Website & Sistem PSB Pondok Pesantren Abu AdDarda",
@@ -225,6 +233,83 @@ const projects = [
       },
     ],
     githubUrl: "https://github.com/verr1903/abudarda",
+    liveUrl: "",
+  },
+  {
+    slug: "jaqyuu-ecommerce-umkm",
+    title: "Website E-Commerce UMKM Jaqyuu (Proyek Akhir)",
+    shortDescription:
+      "Website e-commerce berbasis Laravel 12, Tailwind CSS 4, dan Midtrans untuk UMKM fashion Jaqyuu dengan pendekatan metode Prototyping serta evaluasi UX (USE Questionnaire & UEQ).",
+    summary:
+      "Proyek Akhir perkuliahan berupa perancangan dan pembangunan website e-commerce untuk UMKM fashion Jaqyuu (MTC Mall Panam) yang menjual baju, sweater, dan hoodie. Sistem dikembangkan menggunakan metode Prototyping agar selaras dengan kebutuhan owner, karyawan, dan pelanggan, serta dievaluasi menggunakan USE Questionnaire dan User Experience Questionnaire (UEQ). Platform ini mengintegrasikan katalog produk responsif, login Google (Socialite), keranjang belanja, pembayaran online Midtrans, hingga manajemen pesanan online/offline dan laporan penjualan Excel.",
+    problems: [
+      {
+        title: "Pengelolaan pesanan, stok, dan transaksi masih manual",
+        description:
+          "Sebelumnya Jaqyuu mengandalkan penjualan offline dan media sosial dengan pencatatan transaksi serta stok menggunakan catatan tangan dan Excel, sehingga data kurang terstruktur dan menyulitkan pemilik maupun karyawan memantau operasional.",
+      },
+      {
+        title: "Jangkauan pasar terbatas dan penurunan pendapatan",
+        description:
+          "Keterbatasan media pemasaran dan informasi produk yang belum tersusun secara terintegrasi turut berdampak pada tren penurunan pendapatan usaha dari Rp37.100.000 (2022), menjadi Rp34.740.000 (2023), hingga Rp26.000.000 (2024).",
+      },
+      {
+        title: "Kebutuhan pengalaman pengguna (UX) yang mudah dan efisien",
+        description:
+          "Sistem tidak cukup hanya lengkap secara fitur, tetapi juga harus mudah dipelajari, membantu, efisien, nyaman digunakan, serta memberi kendali yang jelas bagi pelanggan, karyawan, dan pemilik usaha.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami mengembangkan website e-commerce berbasis Laravel 12 menggunakan metode Prototyping yang melibatkan umpan balik pengguna secara iteratif, dengan modul dan evaluasi sebagai berikut:",
+      items: [
+        {
+          title: "Katalog Produk, Pencarian & Detail Pelanggan",
+          description:
+            "Menyediakan halaman utama pelanggan, filter kategori produk, fitur saran pencarian (search suggest), halaman detail produk terenkripsi, banner promosi/iklan, serta ulasan produk dari pembeli.",
+        },
+        {
+          title: "Keranjang Belanja, Alamat & Pembayaran Midtrans",
+          description:
+            "Memungkinkan pelanggan mengelola keranjang belanja, menyimpan serta memilih alamat pengiriman utama, melakukan checkout dengan payment gateway Midtrans, dan memantau riwayat pesanan.",
+        },
+        {
+          title: "Autentikasi Multi-Role & Login Google (Socialite)",
+          description:
+            "Mendukung registrasi dan login standar maupun menggunakan akun Google melalui Laravel Socialite, dengan pemisahan hak akses antara pelanggan, karyawan, dan owner.",
+        },
+        {
+          title: "Dashboard Admin, Kasir Offline & Laporan Penjualan",
+          description:
+            "Memfasilitasi pengelolaan produk dan stok, diskon, iklan, data karyawan, pemrosesan pesanan online maupun pesanan offline (kasir), serta laporan penjualan bulanan/rentang tanggal dengan ekspor Excel.",
+        },
+        {
+          title: "Evaluasi User Experience (USE Questionnaire & UEQ)",
+          description:
+            "Kualitas pengalaman pengguna dievaluasi menggunakan USE Questionnaire (Learnability, Helpfulness, Efficiency, Affect, Controllability) serta User Experience Questionnaire (Attractiveness, Perspicuity, Efficiency, Dependability, Stimulation, Novelty).",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 12",
+      "PHP 8.2",
+      "Blade",
+      "Tailwind CSS 4",
+      "MySQL",
+      "Midtrans",
+      "Laravel Socialite",
+      "Maatwebsite Excel",
+      "Vite",
+    ],
+    role: "Full-stack Developer & UI/UX Researcher (Proyek Akhir)",
+    year: "2025",
+    thumbnail: "",
+    media: [
+      // Taruh gambar/video hasil project di: public/images/projects/jaqyuu-ecommerce/
+      // Contoh:
+      // { type: "image", src: "/images/projects/jaqyuu-ecommerce/beranda.webp", caption: "Halaman Utama Pelanggan" },
+    ],
+    githubUrl: "https://github.com/verr1903/proyek_akhir-1-",
     liveUrl: "",
   },
 ]
