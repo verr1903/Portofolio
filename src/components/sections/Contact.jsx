@@ -118,8 +118,8 @@ function ContactCard({ item, index, prefersReduced }) {
         onClick={handleCopy}
         aria-label={`Salin ${item.label}: ${item.copyValue}`}
         title={copied ? "Tersalin!" : `Salin ${item.label}`}
-        className="absolute top-5 right-5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg
-                   text-[11px] font-medium bg-bg-primary/90 text-text-secondary border border-border-subtle
+        className="absolute top-4 right-4 md:top-5 md:right-5 z-20 inline-flex items-center gap-1.5 px-3 py-2 md:px-2.5 md:py-1.5 rounded-lg
+                   text-xs md:text-[11px] font-medium bg-bg-primary/90 text-text-secondary border border-border-subtle
                    hover:border-accent/50 hover:text-accent transition-colors cursor-pointer"
       >
         {copied ? (
@@ -130,7 +130,7 @@ function ContactCard({ item, index, prefersReduced }) {
         ) : (
           <>
             <Copy size={12} />
-            <span className="hidden sm:inline">Salin</span>
+            <span>Salin</span>
           </>
         )}
       </button>
@@ -139,7 +139,7 @@ function ContactCard({ item, index, prefersReduced }) {
       <a
         href={item.url}
         aria-label={item.ariaLabel}
-        className="relative z-10 flex flex-col flex-1 p-6 md:p-7
+        className="relative z-10 flex flex-col flex-1 p-5 md:p-7
                    focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
         {...externalProps}
       >
@@ -186,7 +186,7 @@ export default function Contact() {
     <section
       id="kontak"
       aria-label="Kontak dan Kolaborasi"
-      className="relative bg-bg-primary py-24 md:py-32 px-6 md:px-12 overflow-hidden"
+      className="relative bg-bg-primary pt-16 pb-20 md:pt-1 md:pb-24 px-5 md:px-12 overflow-hidden"
     >
       {/* Ambient glow halus di latar belakang */}
       <div
@@ -200,7 +200,7 @@ export default function Contact() {
 
       <div className="relative z-10 mx-auto max-w-[1200px]">
         {/* Header block */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
           {/* Status badge */}
           <motion.div
             variants={fadeUp}

@@ -218,18 +218,18 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
         </div>
 
         {/* Kontrol Zoom */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => updateZoom(zoom - ZOOM_STEP)}
             disabled={zoom <= MIN_ZOOM}
             aria-label="Perkecil gambar"
-            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ZoomOut size={16} />
           </button>
 
-          <span className="min-w-[54px] text-center text-xs font-medium tabular-nums">
+          <span className="min-w-[46px] sm:min-w-[54px] text-center text-xs font-medium tabular-nums">
             {Math.round(zoom * 100)}%
           </span>
 
@@ -238,7 +238,7 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
             onClick={() => updateZoom(zoom + ZOOM_STEP)}
             disabled={zoom >= MAX_ZOOM}
             aria-label="Perbesar gambar"
-            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <ZoomIn size={16} />
           </button>
@@ -249,7 +249,7 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
             disabled={zoom === 1 && pan.x === 0 && pan.y === 0}
             aria-label="Reset zoom"
             title="Reset ke 100%"
-            className="p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <RotateCcw size={16} />
           </button>
@@ -258,7 +258,7 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
             type="button"
             onClick={onClose}
             aria-label="Tutup mode zoom"
-            className="ml-1 p-2 rounded-lg border border-white/15 bg-white/10 hover:bg-[#B89552] hover:border-[#B89552] hover:text-black transition-colors cursor-pointer"
+            className="ml-1 min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 rounded-lg border border-white/15 bg-white/10 hover:bg-[#B89552] hover:border-[#B89552] hover:text-black transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -267,7 +267,7 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
 
       {/* Area Kanvas Gambar */}
       <div
-        className={`relative flex-1 flex items-center justify-center overflow-hidden p-4 md:p-8 ${
+        className={`relative flex-1 flex items-center justify-center overflow-hidden p-3 md:p-8 touch-none ${
           zoom > 1
             ? dragging
               ? "cursor-grabbing"
@@ -402,7 +402,7 @@ export default function ModalCards({ items = [] }) {
             <AnimatePresence>
               {activeItem && (
                 <motion.div
-                  className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
+                  className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 backdrop-blur-md p-3 md:p-8 overflow-y-auto"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -425,7 +425,7 @@ export default function ModalCards({ items = [] }) {
                     }
                     transition={modalTransition}
                     onClick={(e) => e.stopPropagation()}
-                    className="relative w-full max-w-5xl max-h-[90dvh] rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl flex flex-col"
+                    className="relative w-full max-w-5xl max-h-[92dvh] md:max-h-[90dvh] rounded-2xl md:rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl flex flex-col"
                   >
               {/* Tombol tutup */}
               <button
@@ -454,7 +454,7 @@ export default function ModalCards({ items = [] }) {
                     <img
                       src={activeItem.image}
                       alt={`Sertifikat ${activeItem.title}`}
-                      className="w-full max-h-[48vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
+                      className="w-full max-h-[34vh] sm:max-h-[42vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
                     />
 
                     {/* Pill petunjuk zoom */}

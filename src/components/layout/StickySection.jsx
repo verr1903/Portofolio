@@ -1,22 +1,12 @@
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 
 /**
  * StickySection — Wrapper section dengan efek scroll premium.
  *
- * Efek saat di-scroll:
- *  - Section yang tertimpa mengecil (scale 0.92) + meredup (opacity 0.5) + blur
- *  - Section baru muncul dengan garis aksen horizontal di atas
- *  - Rounded top corner dengan shadow dramatis
- *  - Inner content fade-in saat section masuk viewport
- *
- * Props:
- *  - children: konten section
- *  - index: urutan section (0, 1, 2) untuk z-index
- *  - isLast: boolean — section terakhir tidak perlu efek scale/dim
- *  - className: class tambahan
- *  - roundedTop: sudut atas melengkung
- *  - accent: warna aksen garis dekoratif (default: #4d9fff)
+ * Pada desktop (>= 768px): section sticky dan mengecil/meredup saat tertimpa.
+ * Pada mobile (< 768px): mengalir natural tanpa sticky/blur agar section panjang
+ * seperti About atau Contact tetap nyaman dibaca sampai bawah tanpa terpotong.
  */
 export default function StickySection({
   children,
@@ -28,6 +18,18 @@ export default function StickySection({
 }) {
   const sectionRef = useRef(null)
   const prefersReduced = useReducedMotion()
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 768px)").matches
+      : true
+  )
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)")
+    const onChange = (e) => setIsDesktop(e.matches)
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
 
   // Track scroll saat section ini melewati viewport
   const { scrollYProgress } = useScroll({
@@ -35,25 +37,17 @@ export default function StickySection({
     offset: ["start start", "end start"],
   })
 
-  // === Efek saat section TERTIMPA (di-scroll keluar) ===
-  // Scale mengecil lebih dramatis: 1 → 0.92
+  // === Efek saat section TERTIMPA (di-scroll keluar pada desktop) ===
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
-  // Opacity turun: 1 → 0.4
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.4])
-  // Border radius meningkat saat mengecil
   const borderRadius = useTransform(scrollYProgress, [0, 0.5, 1], [0, 8, 16])
-  // Filter blur saat tertimpa
   const filter = useTransform(
     scrollYProgress,
     [0, 0.8, 1],
     ["blur(0px)", "blur(0px)", "blur(4px)"]
   )
 
-  // Safe values jika prefers-reduced-motion
-  const safeScale = prefersReduced ? 1 : scale
-  const safeOpacity = prefersReduced ? 1 : opacity
-  const safeBorderRadius = prefersReduced ? 0 : borderRadius
-  const safeFilter = prefersReduced ? "none" : filter
+  const disableEffects = prefersReduced || !isDesktop || isLast
 
   return (
     <div
@@ -63,15 +57,15 @@ export default function StickySection({
       style={{ zIndex: index + 1 }}
     >
       <motion.div
-        className={`sticky top-0 will-change-transform ${className}`}
+        className={`md:sticky md:top-0 will-change-transform ${className}`}
         style={
-          isLast
-            ? {} // Section terakhir tidak perlu scale/dim
+          disableEffects
+            ? {}
             : {
-                scale: safeScale,
-                opacity: safeOpacity,
-                borderRadius: safeBorderRadius,
-                filter: safeFilter,
+                scale,
+                opacity,
+                borderRadius,
+                filter,
               }
         }
       >
@@ -79,7 +73,7 @@ export default function StickySection({
         <div
           className={`
             bg-bg-primary overflow-hidden
-            ${roundedTop ? "rounded-t-[32px] md:rounded-t-[48px]" : ""}
+            ${roundedTop ? "rounded-t-[28px] md:rounded-t-[48px]" : ""}
           `}
           style={
             roundedTop

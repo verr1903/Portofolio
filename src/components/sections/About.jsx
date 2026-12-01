@@ -80,22 +80,22 @@ export default function About() {
   return (
     <section
       id="tentang"
-      className="relative bg-bg-primary pt-12 md:pt-1 pb-1 md:pb-24 px-6 md:px-12"
+      className="relative bg-bg-primary py-16 md:pt-1 md:pb-24 px-5 md:px-12"
     >
       <div className="mx-auto max-w-[1200px]">
         {/* Section heading */}
         <MaskedText
           as="h2"
-          className="text-3xl md:text-5xl font-heading font-bold mb-16 text-center"
+          className="text-3xl md:text-5xl font-heading font-bold mb-10 md:mb-16 text-center"
         >
           Tentang Saya
         </MaskedText>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Foto profil dengan parallax */}
           <motion.div
             ref={imgRef}
-            className="relative mx-auto lg:mx-0 w-full max-w-sm"
+            className="relative mx-auto lg:mx-0 w-full max-w-[300px] sm:max-w-sm"
             initial={{ opacity: 0, x: -32 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -107,14 +107,13 @@ export default function About() {
               aria-hidden="true"
             />
             <div
-              className="relative overflow-hidden rounded-2xl border border-border-subtle aspect-[4/5]"
-              style={{ height: "120%", marginRight: "-150px" }}
+              className="relative overflow-hidden rounded-2xl border border-border-subtle aspect-[4/5] lg:h-[120%] lg:-mr-[150px]"
               role="img"
               aria-label="Foto profil — Verry Adrian"
             >
               <motion.div
                 style={{ y: prefersReduced ? 0 : imgY }}
-                className="w-full h-[110%]"
+                className="w-full h-full lg:h-[110%]"
               >
                 <HalftoneReveal
                   src="/images/erasebg-transformed.png"
@@ -134,7 +133,7 @@ export default function About() {
           </motion.div>
 
           {/* Teks, Pendidikan/IPK, Keahlian, dan CV */}
-          <div style={{ marginLeft: "-50px" }}>
+          <div className="lg:-ml-[50px]">
             {/* Paragraf profil */}
             <motion.p
               className="text-text-secondary text-base md:text-lg leading-relaxed mb-4"
@@ -143,12 +142,10 @@ export default function About() {
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
             >
-              Halo! Saya lulusan D4 Teknik Informatika{" "}
+              Halo! Saya{" "}
               <span className="text-text-primary font-medium">
-                Politeknik Caltex Riau
+                Verry Adrian
               </span>{" "}
-              dengan{" "}
-              <span className="text-text-primary font-medium">IPK 3.63</span>{" "}
               yang berfokus membangun aplikasi dan sistem digital yang rapi,
               fungsional, dan mudah digunakan.
             </motion.p>
@@ -232,7 +229,7 @@ export default function About() {
               whileInView="visible"
               viewport={{ once: true, margin: "-60px" }}
               custom={0.25}
-              className="flex flex-wrap items-center gap-3.5 mt-8"
+              className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-3.5 mt-8"
             >
               <MagneticWrap strength={0.2}>
                 <Button
@@ -240,6 +237,7 @@ export default function About() {
                   href={CV_URL}
                   download={CV_DOWNLOAD_NAME}
                   aria-label="Download CV Verry Adrian (PDF)"
+                  className="w-full sm:w-auto"
                 >
                   <span className="flex items-center gap-2">
                     <Download size={16} />
@@ -254,6 +252,7 @@ export default function About() {
                   type="button"
                   onClick={() => setCvModalOpen(true)}
                   aria-label="Lihat preview CV Verry Adrian"
+                  className="w-full sm:w-auto"
                 >
                   <span className="flex items-center gap-2">
                     <Eye size={16} />
@@ -352,11 +351,14 @@ export default function About() {
                   </div>
 
                   {/* PDF Embed */}
-                  <div className="flex-1 bg-surface-card">
+                  <div className="flex-1 bg-surface-card relative flex flex-col">
+                    <div className="md:hidden px-4 py-2.5 text-xs text-text-secondary bg-bg-primary border-b border-border-subtle flex items-center justify-between gap-2">
+                      <span>Jika PDF tidak tampil di browser HP, gunakan tombol di atas.</span>
+                    </div>
                     <iframe
                       src={CV_URL}
                       title="Curriculum Vitae Verry Adrian"
-                      className="w-full h-full border-0"
+                      className="w-full flex-1 border-0"
                     />
                   </div>
                 </motion.div>

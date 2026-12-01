@@ -256,21 +256,21 @@ export default function InfiniteCarousel({
         </div>
       </div>
 
-      {/* Kontrol bawah: Panah (mobile/semua) + Dots + Counter */}
-      <div className="mt-8 flex items-center justify-center gap-4">
+      {/* Kontrol bawah: Panah (mobile) + Dots */}
+      <div className="mt-6 md:mt-8 flex items-center justify-center gap-3 md:gap-4">
         <button
           type="button"
           onClick={goPrev}
           aria-label="Slide sebelumnya"
-          className="md:hidden flex items-center justify-center w-9 h-9 rounded-full
-                     bg-surface-card text-text-primary border border-border-subtle
-                     hover:border-accent hover:text-accent transition-colors cursor-pointer"
+          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full
+                     bg-surface-card text-text-primary border border-border-subtle shadow-sm
+                     hover:border-accent hover:text-accent active:scale-95 transition-all cursor-pointer"
         >
-          <ChevronLeft size={16} />
+          <ChevronLeft size={18} />
         </button>
 
         {/* Pagination dots */}
-        <div className="flex items-center gap-2" role="tablist" aria-label="Pilih slide">
+        <div className="flex items-center gap-1.5 md:gap-2" role="tablist" aria-label="Pilih slide">
           {items.map((_, idx) => {
             const isActive = idx === activeRealIndex
             return (
@@ -283,7 +283,7 @@ export default function InfiniteCarousel({
                 onClick={() => goToRealIndex(idx)}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? "w-7 bg-accent"
+                    ? "w-6 md:w-7 bg-accent"
                     : "w-2 bg-text-secondary/25 hover:bg-text-secondary/50"
                 }`}
               />
@@ -295,11 +295,11 @@ export default function InfiniteCarousel({
           type="button"
           onClick={goNext}
           aria-label="Slide berikutnya"
-          className="md:hidden flex items-center justify-center w-9 h-9 rounded-full
-                     bg-surface-card text-text-primary border border-border-subtle
-                     hover:border-accent hover:text-accent transition-colors cursor-pointer"
+          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full
+                     bg-surface-card text-text-primary border border-border-subtle shadow-sm
+                     hover:border-accent hover:text-accent active:scale-95 transition-all cursor-pointer"
         >
-          <ChevronRight size={16} />
+          <ChevronRight size={18} />
         </button>
       </div>
     </div>

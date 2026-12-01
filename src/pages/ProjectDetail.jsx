@@ -1,11 +1,8 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { useParams, Link } from "react-router-dom"
 import {
   AnimatePresence,
   motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
 } from "framer-motion"
 import {
   ArrowLeft,
@@ -248,8 +245,8 @@ export default function ProjectDetail() {
     lightboxIndex !== null ? mediaItems[lightboxIndex] : null
 
   return (
-    <main className="min-h-screen pt-24 pb-16">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+    <main className="min-h-screen pt-24 pb-14 md:pb-16">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-12">
         {/* Back button */}
         <motion.div
           initial={{ opacity: 0, x: -12 }}
@@ -602,15 +599,15 @@ export default function ProjectDetail() {
 
         {/* Prev / Next navigation */}
         <nav
-          className="mt-16 pt-8 border-t border-border-subtle"
+          className="mt-14 md:mt-16 pt-8 border-t border-border-subtle"
           aria-label="Navigasi project"
         >
-          <div className="flex justify-between items-stretch gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-stretch gap-3 sm:gap-4">
             {/* Previous */}
             {prevProject ? (
               <Link
                 to={`/projects/${prevProject.slug}`}
-                className="group flex-1 max-w-xs p-4 rounded-xl bg-surface-card border border-border-subtle
+                className="group flex-1 sm:max-w-xs p-4 rounded-xl bg-surface-card border border-border-subtle
                            hover:border-accent/40 transition-colors text-left"
               >
                 <span className="text-xs text-text-secondary uppercase tracking-widest flex items-center gap-1">
@@ -622,17 +619,17 @@ export default function ProjectDetail() {
                 </p>
               </Link>
             ) : (
-              <div className="flex-1" />
+              <div className="hidden sm:block flex-1" />
             )}
 
             {/* Next */}
             {nextProject ? (
               <Link
                 to={`/projects/${nextProject.slug}`}
-                className="group flex-1 max-w-xs p-4 rounded-xl bg-surface-card border border-border-subtle
-                           hover:border-accent/40 transition-colors text-right ml-auto"
+                className="group flex-1 sm:max-w-xs p-4 rounded-xl bg-surface-card border border-border-subtle
+                           hover:border-accent/40 transition-colors text-left sm:text-right sm:ml-auto"
               >
-                <span className="text-xs text-text-secondary uppercase tracking-widest flex items-center justify-end gap-1">
+                <span className="text-xs text-text-secondary uppercase tracking-widest flex items-center sm:justify-end gap-1">
                   Berikutnya
                   <ArrowRight size={12} />
                 </span>
@@ -641,7 +638,7 @@ export default function ProjectDetail() {
                 </p>
               </Link>
             ) : (
-              <div className="flex-1" />
+              <div className="hidden sm:block flex-1" />
             )}
           </div>
         </nav>
@@ -749,33 +746,14 @@ export default function ProjectDetail() {
  * HeroImage — Gambar utama project dengan parallax ringan dan skeleton shimmer.
  */
 function HeroImage({ src, alt }) {
-  const imgRef = useRef(null)
-  const prefersReduced = useReducedMotion()
-
-  const { scrollYProgress } = useScroll({
-    target: imgRef,
-    offset: ["start end", "end start"],
-  })
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"])
-
   return (
-    <div
-      ref={imgRef}
-      className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-border-subtle"
-      style={{ aspectRatio: "16/9" }}
-    >
-      <motion.div
-        style={{ y: prefersReduced ? 0 : imgY }}
-        className="w-full h-[120%] absolute top-[-10%] left-0"
-      >
-        <ImageWithSkeleton
-          src={src}
-          alt={alt}
-          aspectRatio="16/9"
-          className="w-full h-full"
-          imgClassName="scale-105"
-        />
-      </motion.div>
+    <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-border-subtle">
+      <ImageWithSkeleton
+        src={src}
+        alt={alt}
+        className="w-full"
+        imgClassName="w-full h-auto object-contain"
+      />
     </div>
   )
 }

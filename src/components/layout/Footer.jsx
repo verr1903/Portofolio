@@ -71,7 +71,7 @@ export default function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.6, ease: easeSmooth }}
-        className="mx-auto max-w-[1200px] px-6 md:px-12 py-12 md:py-14"
+        className="mx-auto max-w-[1200px] px-5 md:px-12 py-10 md:py-14"
       >
         {/* Top Footer Row */}
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_auto] gap-10 md:gap-8 items-start pb-10 border-b border-border-subtle">

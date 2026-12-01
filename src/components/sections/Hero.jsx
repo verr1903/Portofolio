@@ -37,7 +37,7 @@ export default function Hero() {
       ref={heroRef}
       id="hero"
       aria-label="Hero — perkenalan singkat"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 md:px-12 pt-20 pb-24 text-center overflow-hidden"
+      className="relative min-h-[100dvh] md:min-h-screen flex flex-col items-center justify-center px-5 md:px-12 pt-24 md:pt-20 pb-20 md:pb-24 text-center overflow-hidden"
     >
       <motion.div
         className="max-w-[1200px] mx-auto w-full will-change-transform"
