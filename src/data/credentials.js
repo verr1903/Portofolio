@@ -67,6 +67,28 @@ const credentials = [
       "Kredensial dari EC-Council yang mencakup konsep pertahanan jaringan berlapis (defense-in-depth), konfigurasi firewall dan IDS/IPS, pengamanan akses jarak jauh, serta pemantauan dan penanganan insiden keamanan jaringan.",
     topics: ["Network Defense", "Firewall & IDS", "Access Control", "Incident Response"],
   },
+  {
+    id: "toefl-prediction",
+    title: "TOEFL Prediction Test (Skor 543)",
+    issuer: "Language Training Institution",
+    image: "/images/kredensial/Sertifikat_Toefl.webp",
+    shortDescription:
+      "Sertifikat kemahiran bahasa Inggris TOEFL Prediction Test dengan Overall Score 543.",
+    description:
+      "Sertifikat pencapaian TOEFL Prediction Test dari Language Training Institution dengan rincian skor: Listening Comprehension (45), Structure & Written Expression (59), Reading Comprehension (59), dan Overall Score 543.",
+    topics: ["English Proficiency", "Listening", "Structure & Written", "Reading"],
+  },
+  {
+    id: "transkrip-nilai-akademik",
+    title: "Transkrip Nilai Akademik — D4 Teknik Informatika",
+    issuer: "Politeknik Caltex Riau",
+    image: "/images/kredensial/Transkrip_VerryAdrian.webp",
+    shortDescription:
+      "Transkrip nilai resmi Program Studi D4 Teknik Informatika Politeknik Caltex Riau dengan IPK 3.63.",
+    description:
+      "Dokumen transkrip nilai akademik resmi Program Studi D4 Teknik Informatika di Politeknik Caltex Riau (2022–2026) yang merangkum capaian mata kuliah rekayasa perangkat lunak, pengembangan web, basis data, jaringan komputer, dan kecerdasan buatan dengan IPK akhir 3.63.",
+    topics: ["D4 Teknik Informatika", "IPK 3.63", "Politeknik Caltex Riau"],
+  },
 ]
 
 export default credentials
