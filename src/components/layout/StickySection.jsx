@@ -4,9 +4,9 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 /**
  * StickySection — Wrapper section dengan efek scroll premium.
  *
- * Pada desktop (>= 768px): section sticky dan mengecil/meredup saat tertimpa.
- * Pada mobile (< 768px): mengalir natural tanpa sticky/blur agar section panjang
- * seperti About atau Contact tetap nyaman dibaca sampai bawah tanpa terpotong.
+ * Pada desktop (>= 768px): section sticky dengan transformasi GPU compositor-only
+ * (scale + opacity + borderRadius) tanpa re-blur layer agar scroll tetap 60fps+.
+ * Pada mobile (< 768px): mengalir natural tanpa sticky agar section panjang tetap nyaman dibaca.
  */
 export default function StickySection({
   children,
@@ -37,15 +37,10 @@ export default function StickySection({
     offset: ["start start", "end start"],
   })
 
-  // === Efek saat section TERTIMPA (di-scroll keluar pada desktop) ===
+  // === Efek saat section TERTIMPA (compositor-only, tanpa filter blur berat) ===
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.4])
   const borderRadius = useTransform(scrollYProgress, [0, 0.5, 1], [0, 8, 16])
-  const filter = useTransform(
-    scrollYProgress,
-    [0, 0.8, 1],
-    ["blur(0px)", "blur(0px)", "blur(4px)"]
-  )
 
   const disableEffects = prefersReduced || !isDesktop || isLast
 
@@ -65,7 +60,6 @@ export default function StickySection({
                 scale,
                 opacity,
                 borderRadius,
-                filter,
               }
         }
       >

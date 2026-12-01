@@ -454,6 +454,7 @@ export default function ModalCards({ items = [] }) {
                     <img
                       src={activeItem.image}
                       alt={`Sertifikat ${activeItem.title}`}
+                      decoding="async"
                       className="w-full max-h-[34vh] sm:max-h-[42vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
                     />
 

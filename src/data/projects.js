@@ -1,5 +1,97 @@
 const projects = [
   {
+    slug: "agrismart-ptpn-gis",
+    title: "AgriSmart — Web-GIS & Analisis Kesuburan Tanah Berbasis ML",
+    shortDescription:
+      "Platform Web-GIS berbasis Laravel 12, Livewire 4, dan Flask ML untuk pemetaan blok kebun, prediksi kesuburan tanah, rekomendasi nutrisi, chatbot AI Gemini, serta ekspor laporan PDF/Excel.",
+    summary:
+      "AgriSmart (PTPN GIS) adalah sistem informasi geografis untuk PTPN IV Regional III berbasis web yang mengintegrasikan Laravel 12 dan Livewire 4 dengan layanan Machine Learning Python/Flask untuk memantau kondisi unsur hara serta memprediksi status kesuburan tanah pada tiap blok perkebunan. Sistem ini dibuat dengan berkelompok yang juga dilengkapi asisten Chatbot AI berbasis Gemini API, pelacakan progres rekomendasi, serta ekspor laporan kesuburan dan riwayat nutrisi dalam format Excel maupun PDF.",
+    problems: [
+      {
+        title: "Pemantauan kondisi unsur hara tiap blok kebun belum terpusat secara spasial",
+        description:
+          "Data unsur hara tanah dan informasi tiap blok perkebunan yang tersebar menyulitkan tim dalam memetakan area dengan tingkat kesuburan rendah maupun memantau riwayat perubahannya.",
+      },
+      {
+        title: "Analisis status kesuburan dan tindak lanjut masih membutuhkan proses manual",
+        description:
+          "Penentuan status kesuburan berdasarkan parameter unsur hara tanah beserta rekomendasi penanganannya memerlukan model prediktif otomatis agar pengambilan keputusan pemupukan lebih cepat dan terukur.",
+      },
+      {
+        title: "Kebutuhan pelaporan periodik dan akses informasi cepat di lapangan",
+        description:
+          "Pengguna membutuhkan cara praktis untuk mengekspor laporan kesuburan dan riwayat unsur hara ke Excel/PDF serta berkonsultasi langsung mengenai kondisi blok melalui antarmuka yang responsif.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami membangun arsitektur terpisah antara aplikasi web Laravel 12 (Livewire 4) dan microservice Flask Machine Learning dengan modul utama:",
+      items: [
+        {
+          title: "Peta Blok Interaktif & Detail Blok (Web-GIS)",
+          description:
+            "Menyajikan visualisasi peta blok perkebunan dan halaman detail tiap blok beserta riwayat data unsur hara serta tanggal tanam.",
+        },
+        {
+          title: "Prediksi Kesuburan Tanah (Flask ML & SoilAnalysisService)",
+          description:
+            "Mengirim data unsur hara ke layanan Flask ML (model_kesuburan.pkl) untuk memprediksi status kesuburan, nilai probabilitas, serta mencatat progres pelaksanaan rekomendasi pada tiap sampel.",
+        },
+        {
+          title: "Dashboard Analitik & Asisten Chatbot AI (Gemini API)",
+          description:
+            "Menampilkan ringkasan analitik kesuburan tanah dan menyediakan fitur chatbot interaktif terintegrasi Gemini API (gemini-2.5-flash) untuk membantu menjawab pertanyaan seputar kondisi lahan.",
+        },
+        {
+          title: "Laporan & Ekspor Multi-Format (Excel & PDF) + Manajemen Perangkat",
+          description:
+            "Mendukung ekspor laporan kesuburan, riwayat unsur hara, dan rekomendasi menggunakan Maatwebsite Excel serta DomPDF, dilengkapi verifikasi sesi perangkat pengguna.",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 12",
+      "Livewire 4",
+      "PHP 8.2",
+      "Python",
+      "Flask",
+      "Machine Learning",
+      "Tailwind CSS 4",
+      "MySQL",
+      "Gemini API",
+      "Maatwebsite Excel",
+      "DomPDF",
+      "Vite",
+    ],
+    role: "Full-stack & ML Integration Developer",
+    year: "2026",
+     thumbnail: "/images/projects/agrismart-gis/t2ggbwdtcwogpnjsdggu.webp",
+    media: [
+      {
+        type: "images",
+        src: "/images/projects/agrismart-gis/t2ggbwdtcwogpnjsdggu.webp",
+        caption: "Dashboard",
+      },
+      {
+        type: "images",
+        src: "/images/projects/agrismart-gis/dcwmn6myzfksokwv9gap.webp",
+        caption: "Analisa kesuburan",
+      },
+      {
+        type: "images",
+        src: "/images/projects/agrismart-gis/adfhbdfz3oybe5kholxd.webp",
+        caption: "Detail kesuburan",
+      },
+      {
+        type: "images",
+        src: "/images/projects/agrismart-gis/m2p6yuozdakp63ivzqwl.webp",
+        caption: "Hak Akses",
+      },
+    ],
+    githubUrl: "https://github.com/cindyardelya22/ptpn_gis",
+    liveUrl: "",
+  },
+  {
     slug: "jaqyuu-ecommerce-umkm",
     title: "Website E-Commerce UMKM Jaqyuu (Proyek Akhir)",
     shortDescription:
@@ -337,81 +429,6 @@ const projects = [
       },
     ],
     githubUrl: "https://github.com/verr1903/abudarda",
-    liveUrl: "",
-  },
-  {
-    slug: "agrismart-ptpn-gis",
-    title: "AgriSmart — Web-GIS & Analisis Kesuburan Tanah Berbasis ML",
-    shortDescription:
-      "Platform Web-GIS berbasis Laravel 12, Livewire 4, dan Flask ML untuk pemetaan blok kebun, prediksi kesuburan tanah, rekomendasi nutrisi, chatbot AI Gemini, serta ekspor laporan PDF/Excel.",
-    summary:
-      "AgriSmart (PTPN GIS) adalah sistem informasi geografis berbasis web yang mengintegrasikan Laravel 12 dan Livewire 4 dengan layanan Machine Learning Python/Flask untuk memantau kondisi unsur hara serta memprediksi status kesuburan tanah pada tiap blok perkebunan. Sistem ini juga dilengkapi asisten Chatbot AI berbasis Gemini API, pelacakan progres rekomendasi, serta ekspor laporan kesuburan dan riwayat nutrisi dalam format Excel maupun PDF.",
-    problems: [
-      {
-        title: "Pemantauan kondisi unsur hara tiap blok kebun belum terpusat secara spasial",
-        description:
-          "Data unsur hara tanah dan informasi tiap blok perkebunan yang tersebar menyulitkan tim dalam memetakan area dengan tingkat kesuburan rendah maupun memantau riwayat perubahannya.",
-      },
-      {
-        title: "Analisis status kesuburan dan tindak lanjut masih membutuhkan proses manual",
-        description:
-          "Penentuan status kesuburan berdasarkan parameter unsur hara tanah beserta rekomendasi penanganannya memerlukan model prediktif otomatis agar pengambilan keputusan pemupukan lebih cepat dan terukur.",
-      },
-      {
-        title: "Kebutuhan pelaporan periodik dan akses informasi cepat di lapangan",
-        description:
-          "Pengguna membutuhkan cara praktis untuk mengekspor laporan kesuburan dan riwayat unsur hara ke Excel/PDF serta berkonsultasi langsung mengenai kondisi blok melalui antarmuka yang responsif.",
-      },
-    ],
-    solution: {
-      intro:
-        "Kami membangun arsitektur terpisah antara aplikasi web Laravel 12 (Livewire 4) dan microservice Flask Machine Learning dengan modul utama:",
-      items: [
-        {
-          title: "Peta Blok Interaktif & Detail Blok (Web-GIS)",
-          description:
-            "Menyajikan visualisasi peta blok perkebunan dan halaman detail tiap blok beserta riwayat data unsur hara serta tanggal tanam.",
-        },
-        {
-          title: "Prediksi Kesuburan Tanah (Flask ML & SoilAnalysisService)",
-          description:
-            "Mengirim data unsur hara ke layanan Flask ML (model_kesuburan.pkl) untuk memprediksi status kesuburan, nilai probabilitas, serta mencatat progres pelaksanaan rekomendasi pada tiap sampel.",
-        },
-        {
-          title: "Dashboard Analitik & Asisten Chatbot AI (Gemini API)",
-          description:
-            "Menampilkan ringkasan analitik kesuburan tanah dan menyediakan fitur chatbot interaktif terintegrasi Gemini API (gemini-2.5-flash) untuk membantu menjawab pertanyaan seputar kondisi lahan.",
-        },
-        {
-          title: "Laporan & Ekspor Multi-Format (Excel & PDF) + Manajemen Perangkat",
-          description:
-            "Mendukung ekspor laporan kesuburan, riwayat unsur hara, dan rekomendasi menggunakan Maatwebsite Excel serta DomPDF, dilengkapi verifikasi sesi perangkat pengguna.",
-        },
-      ],
-    },
-    techStack: [
-      "Laravel 12",
-      "Livewire 4",
-      "PHP 8.2",
-      "Python",
-      "Flask",
-      "Machine Learning",
-      "Tailwind CSS 4",
-      "MySQL",
-      "Gemini API",
-      "Maatwebsite Excel",
-      "DomPDF",
-      "Vite",
-    ],
-    role: "Full-stack & ML Integration Developer",
-    year: "2026",
-    thumbnail: "",
-    media: [
-      // Taruh gambar/video hasil project di: public/images/projects/agrismart-gis/
-      // Contoh:
-      // { type: "image", src: "/images/projects/agrismart-gis/peta-blok.webp", caption: "Peta Blok Web-GIS AgriSmart" },
-    ],
-    githubUrl: "https://github.com/cindyardelya22/ptpn_gis",
     liveUrl: "",
   },
   

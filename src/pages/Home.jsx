@@ -30,7 +30,7 @@ export default function Home() {
       <Hero />
 
       <StickySection index={0} roundedTop>
-         <SectionDivider />
+        <SectionDivider />
         <SectionReveal direction="up" offset={80}>
           <About />
         </SectionReveal>

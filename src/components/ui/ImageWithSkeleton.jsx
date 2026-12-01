@@ -26,7 +26,6 @@ export default function ImageWithSkeleton({
 }) {
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState(false)
-  const showFallback = !src || error
 
   return (
     <div
@@ -35,7 +34,7 @@ export default function ImageWithSkeleton({
     >
       {/* Skeleton placeholder */}
       <AnimatePresence>
-        {!loaded && !showFallback && (
+        {!loaded && !error && (
           <motion.div
             className="absolute inset-0 z-10"
             initial={{ opacity: 1 }}
@@ -48,7 +47,7 @@ export default function ImageWithSkeleton({
       </AnimatePresence>
 
       {/* Fallback jika gambar belum tersedia */}
-      {showFallback ? (
+      {error ? (
         <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface-card text-text-secondary p-4 text-center">
           <ImageOff size={24} className="opacity-50" />
           <span className="text-xs opacity-70">Preview gambar belum tersedia</span>
@@ -58,6 +57,7 @@ export default function ImageWithSkeleton({
           src={src}
           alt={alt}
           loading="lazy"
+          decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           initial={{ opacity: 0 }}

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
-  <rect width="800" height="1000" fill="#2B2D31"/>
-  <circle cx="400" cy="420" r="180" fill="#4D9FFF" opacity="0.15"/>
-  <circle cx="400" cy="420" r="120" fill="#4D9FFF" opacity="0.2"/>
-  <text x="400" y="430" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="48" font-weight="700" opacity="0.6">FOTO</text>
-  <text x="400" y="490" text-anchor="middle" fill="#D9DADC" font-family="system-ui" font-size="20" opacity="0.4">Ganti dengan foto asli</text>
-</svg>

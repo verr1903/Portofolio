@@ -42,7 +42,23 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("hero")
   const [hoveredId, setHoveredId] = useState(null)
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(min-width: 768px)").matches
+      : true
+  )
   const location = useLocation()
+
+  // Mount hanya StarBorder yang aktif (desktop ATAU mobile) agar hemat canvas & listener
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)")
+    const onChange = (e) => {
+      setIsDesktop(e.matches)
+      if (e.matches) setMobileOpen(false)
+    }
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
 
   // Hide on scroll down, show on scroll up (kecuali saat mobile island terbuka)
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -158,115 +174,116 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* ================= DESKTOP DYNAMIC ISLAND ================= */}
-        <StarBorder
-          as={motion.nav}
-          aria-label="Navigasi utama"
-          layout={!prefersReduced}
-          transition={islandSpring}
-          color="#B89552"
-          trailColor="#171717"
-          duration={7}
-          direction="clockwise"
-          stars={1}
-          trailLength={0.3}
-          thickness={1.5}
-          radius={24}
-          glow={0.7}
-          hover="none"
-          sparkle
-          clickPulse={false}
-          theme="light"
-          backgroundColor="rgba(255, 255, 255, 0.85)"
-          textColor="#171717"
-          borderColor={
-            scrolled
-              ? "rgba(184, 149, 82, 0.3)"
-              : "rgba(23, 23, 23, 0.12)"
-          }
-          className={`
-            hidden md:flex items-center pointer-events-auto
-            backdrop-blur-xl
-            shadow-[0_12px_36px_rgba(23,23,23,0.1),0_0_20px_rgba(184,149,82,0.08)]
-            ${scrolled
-              ? "px-2.5 py-1.5 gap-3"
-              : "px-3 py-1.5 gap-6"
+        {isDesktop ? (
+          <StarBorder
+            as={motion.nav}
+            aria-label="Navigasi utama"
+            layout={!prefersReduced}
+            transition={islandSpring}
+            color="#B89552"
+            trailColor="#171717"
+            duration={7}
+            direction="clockwise"
+            stars={1}
+            trailLength={0.3}
+            thickness={1.5}
+            radius={24}
+            glow={0.7}
+            hover="none"
+            sparkle
+            clickPulse={false}
+            theme="light"
+            backgroundColor="rgba(255, 255, 255, 0.85)"
+            textColor="#171717"
+            borderColor={
+              scrolled
+                ? "rgba(184, 149, 82, 0.3)"
+                : "rgba(23, 23, 23, 0.12)"
             }
-          `}
-        >
-          {/* Logo + Live Dot */}
-          <Link
-            to="/"
-            onClick={(e) => handleNavClick(e, "/")}
-            aria-label="Beranda"
-            className="flex items-center gap-2.5 pl-3 pr-2 min-h-[44px] rounded-full
-                       font-heading text-base font-bold text-text-primary
-                       hover:text-accent transition-colors shrink-0"
+            className={`
+              hidden md:flex items-center pointer-events-auto
+              backdrop-blur-xl
+              shadow-[0_12px_36px_rgba(23,23,23,0.1),0_0_20px_rgba(184,149,82,0.08)]
+              ${scrolled
+                ? "px-2.5 py-1.5 gap-3"
+                : "px-3 py-1.5 gap-6"
+              }
+            `}
           >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              {!prefersReduced && (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
-              )}
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-            </span>
-            <span>{"<V />"}</span>
-          </Link>
+            {/* Logo + Live Dot */}
+            <Link
+              to="/"
+              onClick={(e) => handleNavClick(e, "/")}
+              aria-label="Beranda"
+              className="flex items-center gap-2.5 pl-3 pr-2 min-h-[44px] rounded-full
+                         font-heading text-base font-bold text-text-primary
+                         hover:text-accent transition-colors shrink-0"
+            >
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                {!prefersReduced && (
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
+                )}
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+              </span>
+              <span>{"<V />"}</span>
+            </Link>
 
-          {/* Nav Links dengan Sliding Pill */}
-          <ul
-            className="flex items-center gap-1"
-            onMouseLeave={() => setHoveredId(null)}
-          >
-            {navLinks.map((link) => {
-              const isHighlighted = currentIndicatorId === link.id
-              const isActive = activeSection === link.id
+            {/* Nav Links dengan Sliding Pill */}
+            <ul
+              className="flex items-center gap-1"
+              onMouseLeave={() => setHoveredId(null)}
+            >
+              {navLinks.map((link) => {
+                const isHighlighted = currentIndicatorId === link.id
+                const isActive = activeSection === link.id
 
-              return (
-                <li key={link.id} className="relative">
-                  <Link
-                    to={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    onMouseEnter={() => setHoveredId(link.id)}
-                    className={`
-                      relative z-10 flex items-center gap-1.5 px-4 min-h-[44px] rounded-full
-                      text-sm font-medium transition-colors duration-200
-                      ${isActive || isHighlighted
-                        ? "text-text-primary"
-                        : "text-text-secondary hover:text-text-primary"
-                      }
-                    `}
-                  >
-                    {isActive && (
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                return (
+                  <li key={link.id} className="relative">
+                    <Link
+                      to={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      onMouseEnter={() => setHoveredId(link.id)}
+                      className={`
+                        relative z-10 flex items-center gap-1.5 px-4 min-h-[44px] rounded-full
+                        text-sm font-medium transition-colors duration-200
+                        ${isActive || isHighlighted
+                          ? "text-text-primary"
+                          : "text-text-secondary hover:text-text-primary"
+                        }
+                      `}
+                    >
+                      {isActive && (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{link.label}</span>
+                    </Link>
+
+                    {isHighlighted && (
+                      <motion.span
+                        layoutId="desktop-island-pill"
+                        transition={
+                          prefersReduced ? { duration: 0.01 } : islandSpring
+                        }
+                        className="
+                          absolute inset-0 z-0 rounded-full
+                          bg-surface-card border border-border-subtle
+                        "
                         aria-hidden="true"
                       />
                     )}
-                    <span>{link.label}</span>
-                  </Link>
-
-                  {isHighlighted && (
-                    <motion.span
-                      layoutId="desktop-island-pill"
-                      transition={
-                        prefersReduced ? { duration: 0.01 } : islandSpring
-                      }
-                      className="
-                        absolute inset-0 z-0 rounded-full
-                        bg-surface-card border border-border-subtle
-                      "
-                      aria-hidden="true"
-                    />
-                  )}
-                </li>
-              )
-            })}
-          </ul>
+                  </li>
+                )
+              })}
+            </ul>
 
 
-        </StarBorder>
-
-        {/* ================= MOBILE DYNAMIC ISLAND ================= */}
-        <StarBorder
+          </StarBorder>
+        ) : (
+          /* ================= MOBILE DYNAMIC ISLAND ================= */
+          <StarBorder
           as={motion.nav}
           aria-label="Navigasi mobile"
           layout={!prefersReduced}
@@ -475,6 +492,7 @@ export default function Navbar() {
             )}
           </AnimatePresence>
         </StarBorder>
+        )}
       </motion.header>
     </>
   )
