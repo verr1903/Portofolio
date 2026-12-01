@@ -1,7 +1,17 @@
 import { useRef } from "react"
 import { useParams, Link } from "react-router-dom"
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
-import { ArrowLeft, ArrowRight, ExternalLink, Code, CheckCircle } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  CheckCircle,
+  AlertCircle,
+  Layers,
+  FileText,
+  Lightbulb,
+  Image as ImageIcon,
+} from "lucide-react"
 import projects from "../data/projects"
 import NotFound from "./NotFound"
 import MaskedText from "../components/ui/MaskedText"
@@ -21,6 +31,51 @@ const fadeUp = {
   }),
 }
 
+/** Ikon GitHub kustom */
+function GithubIcon({ size = 16, ...props }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  )
+}
+
+/** Mengonversi URL YouTube biasa ke URL embed jika diperlukan */
+function getEmbedVideoUrl(url) {
+  if (!url) return null
+  const ytMatch = url.match(
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/
+  )
+  if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`
+  return null
+}
+
+/**
+ * SectionHeading — Heading tiap bagian detail project dengan ikon konsisten.
+ */
+function SectionHeading({ icon: Icon, children }) {
+  return (
+    <h2 className="flex items-center gap-2.5 font-heading font-semibold text-xl md:text-2xl text-text-primary mb-5">
+      <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-accent/12 text-accent shrink-0">
+        <Icon size={18} />
+      </span>
+      <span>{children}</span>
+    </h2>
+  )
+}
+
 /**
  * ProjectDetail — Halaman detail project (/projects/:slug).
  */
@@ -29,13 +84,24 @@ export default function ProjectDetail() {
   const projectIndex = projects.findIndex((p) => p.slug === slug)
   const project = projects[projectIndex]
 
+  const summaryText = project?.summary || project?.description || ""
+
   // SEO per halaman
-  useSEO(
-    project?.title,
-    project?.shortDescription || project?.description?.slice(0, 160)
-  )
+  useSEO(project?.title, project?.shortDescription || summaryText.slice(0, 160))
 
   if (!project) return <NotFound />
+
+  // Normalisasi media (mendukung format `media` array maupun `images` lama)
+  const mediaItems =
+    project.media && project.media.length > 0
+      ? project.media
+      : (project.images || []).map((src, i) => ({
+          type: "image",
+          src,
+          caption: `${project.title} screenshot ${i + 1}`,
+        }))
+
+  const githubUrl = project.githubUrl || project.sourceUrl
 
   // Previous / Next navigation
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null
@@ -86,86 +152,201 @@ export default function ProjectDetail() {
           <span className="text-text-secondary text-sm">{project.role}</span>
         </motion.div>
 
-        {/* Tech stack chips */}
-        <motion.div
-          className="flex flex-wrap gap-2 mt-4"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.4}
-        >
-          {project.techStack.map((tech) => (
-            <Chip key={tech}>{tech}</Chip>
-          ))}
-        </motion.div>
-
-        {/* Main image with parallax */}
-        <motion.div
-          className="mt-10"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0.5}
-        >
-          <HeroImage
-            src={project.thumbnail}
-            alt={`Screenshot utama ${project.title}`}
-          />
-        </motion.div>
-
-        {/* Description */}
-        <motion.div
-          className="mt-12 max-w-3xl"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0}
-        >
-          <h2 className="font-heading font-semibold text-xl md:text-2xl mb-4">
-            Tentang Project
-          </h2>
-          <p className="text-text-secondary leading-relaxed text-base md:text-lg">
-            {project.description}
-          </p>
-        </motion.div>
-
-        {/* Features */}
-        {project.features && project.features.length > 0 && (
+        {/* Quick tech stack chips */}
+        {project.techStack && project.techStack.length > 0 && (
           <motion.div
-            className="mt-10 max-w-3xl"
+            className="flex flex-wrap gap-2 mt-4"
+            variants={fadeUp}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
+            animate="visible"
+            custom={0.4}
           >
-            <motion.h2
-              className="font-heading font-semibold text-xl md:text-2xl mb-6"
-              variants={fadeUp}
-            >
-              Fitur Utama
-            </motion.h2>
-            <ul className="space-y-3">
-              {project.features.map((feature, i) => (
-                <motion.li
-                  key={i}
-                  className="flex items-start gap-3 text-text-secondary"
-                  variants={fadeUp}
-                  custom={i * 0.08}
-                >
-                  <CheckCircle
-                    size={18}
-                    className="text-accent mt-0.5 shrink-0"
-                  />
-                  <span className="leading-relaxed">{feature}</span>
-                </motion.li>
-              ))}
-            </ul>
+            {project.techStack.map((tech) => (
+              <Chip key={tech}>{tech}</Chip>
+            ))}
           </motion.div>
         )}
 
-        {/* Gallery */}
-        {project.images && project.images.length > 0 && (
+        {/* Main image with parallax */}
+        {project.thumbnail && (
           <motion.div
+            className="mt-10"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.5}
+          >
+            <HeroImage
+              src={project.thumbnail}
+              alt={`Screenshot utama ${project.title}`}
+            />
+          </motion.div>
+        )}
+
+        {/* 1. Ringkasan Proyek */}
+        {summaryText && (
+          <motion.section
+            className="mt-12 max-w-4xl"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            custom={0}
+          >
+            <SectionHeading icon={FileText}>Ringkasan Proyek</SectionHeading>
+            <p className="text-text-secondary leading-relaxed text-base md:text-lg">
+              {summaryText}
+            </p>
+          </motion.section>
+        )}
+
+        {/* 2. Permasalahan */}
+        {project.problems && project.problems.length > 0 && (
+          <motion.section
+            className="mt-12 max-w-4xl"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            <motion.div variants={fadeUp}>
+              <SectionHeading icon={AlertCircle}>Permasalahan</SectionHeading>
+            </motion.div>
+            <div className="space-y-4">
+              {project.problems.map((problem, i) => {
+                const isObj = typeof problem === "object" && problem !== null
+                return (
+                  <motion.div
+                    key={i}
+                    className="p-5 rounded-2xl bg-surface-card border border-border-subtle"
+                    variants={fadeUp}
+                    custom={i * 0.08}
+                  >
+                    {isObj ? (
+                      <>
+                        <h3 className="font-heading font-semibold text-base md:text-lg text-text-primary mb-1.5">
+                          {problem.title}
+                        </h3>
+                        <p className="text-text-secondary text-sm md:text-base leading-relaxed">
+                          {problem.description}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="text-text-secondary text-sm md:text-base leading-relaxed">
+                        {problem}
+                      </p>
+                    )}
+                  </motion.div>
+                )
+              })}
+            </div>
+          </motion.section>
+        )}
+
+        {/* 3. Solusi & Implementasi */}
+        {(project.solution || (project.features && project.features.length > 0)) && (
+          <motion.section
+            className="mt-12 max-w-4xl"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            <motion.div variants={fadeUp}>
+              <SectionHeading icon={Lightbulb}>
+                Solusi &amp; Implementasi
+              </SectionHeading>
+            </motion.div>
+
+            {project.solution?.intro && (
+              <motion.p
+                className="text-text-secondary leading-relaxed text-base md:text-lg mb-6"
+                variants={fadeUp}
+                custom={0.05}
+              >
+                {project.solution.intro}
+              </motion.p>
+            )}
+
+            {/* Daftar item solusi atau fallback features */}
+            <div className="space-y-4">
+              {(project.solution?.items || project.features || []).map(
+                (item, i) => {
+                  const isObj = typeof item === "object" && item !== null
+                  return (
+                    <motion.div
+                      key={i}
+                      className="flex items-start gap-3.5 p-5 rounded-2xl bg-surface-card border border-border-subtle"
+                      variants={fadeUp}
+                      custom={i * 0.08}
+                    >
+                      <CheckCircle
+                        size={18}
+                        className="text-accent mt-1 shrink-0"
+                      />
+                      <div>
+                        {isObj ? (
+                          <>
+                            <h3 className="font-heading font-semibold text-base md:text-lg text-text-primary mb-1">
+                              {item.title}
+                            </h3>
+                            <p className="text-text-secondary text-sm md:text-base leading-relaxed">
+                              {item.description}
+                            </p>
+                          </>
+                        ) : (
+                          <span className="text-text-secondary leading-relaxed">
+                            {item}
+                          </span>
+                        )}
+                      </div>
+                    </motion.div>
+                  )
+                }
+              )}
+            </div>
+
+            {/* Highlight (contoh: Kelas Aktivitas yang Dikenali) */}
+            {project.solution?.highlight &&
+              project.solution.highlight.items?.length > 0 && (
+                <motion.div
+                  className="mt-6 p-5 rounded-2xl border border-accent/25 bg-accent/5"
+                  variants={fadeUp}
+                  custom={0.2}
+                >
+                  <p className="font-heading font-semibold text-sm md:text-base text-text-primary mb-3">
+                    {project.solution.highlight.label}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.solution.highlight.items.map((cls) => (
+                      <Chip key={cls}>{cls}</Chip>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+          </motion.section>
+        )}
+
+        {/* 4. Teknologi yang Digunakan */}
+        {project.techStack && project.techStack.length > 0 && (
+          <motion.section
+            className="mt-12 max-w-4xl"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            custom={0}
+          >
+            <SectionHeading icon={Layers}>Teknologi yang Digunakan</SectionHeading>
+            <div className="flex flex-wrap gap-2.5">
+              {project.techStack.map((tech) => (
+                <Chip key={tech}>{tech}</Chip>
+              ))}
+            </div>
+          </motion.section>
+        )}
+
+        {/* 5. Dokumentasi (Gambar & Video) */}
+        {mediaItems.length > 0 && (
+          <motion.section
             className="mt-12"
             initial="hidden"
             whileInView="visible"
@@ -175,66 +356,105 @@ export default function ProjectDetail() {
               visible: { transition: { staggerChildren: 0.15 } },
             }}
           >
-            <motion.h2
-              className="font-heading font-semibold text-xl md:text-2xl mb-6"
-              variants={fadeUp}
-            >
-              Screenshot
-            </motion.h2>
+            <motion.div variants={fadeUp}>
+              <SectionHeading icon={ImageIcon}>
+                Gambar &amp; Video
+              </SectionHeading>
+            </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              {project.images.map((img, i) => (
-                <motion.div
-                  key={i}
-                  className="rounded-2xl overflow-hidden border border-border-subtle"
-                  variants={fadeUp}
-                >
-                  <ImageWithSkeleton
-                    src={img}
-                    alt={`${project.title} screenshot ${i + 1}`}
-                    aspectRatio="16/10"
-                    className="w-full"
-                  />
-                </motion.div>
-              ))}
+              {mediaItems.map((item, i) => {
+                const embedUrl =
+                  item.type === "video" ? getEmbedVideoUrl(item.src) : null
+
+                return (
+                  <motion.figure
+                    key={i}
+                    className="rounded-2xl overflow-hidden border border-border-subtle bg-surface-card"
+                    variants={fadeUp}
+                  >
+                    {item.type === "video" ? (
+                      embedUrl ? (
+                        <div style={{ aspectRatio: "16/10" }}>
+                          <iframe
+                            src={embedUrl}
+                            title={item.caption || `${project.title} video ${i + 1}`}
+                            className="w-full h-full border-0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        </div>
+                      ) : (
+                        <video
+                          src={item.src}
+                          poster={item.poster}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full object-cover"
+                          style={{ aspectRatio: "16/10" }}
+                        />
+                      )
+                    ) : (
+                      <ImageWithSkeleton
+                        src={item.src}
+                        alt={
+                          item.caption || `${project.title} screenshot ${i + 1}`
+                        }
+                        aspectRatio="16/10"
+                        className="w-full"
+                      />
+                    )}
+                    {item.caption && (
+                      <figcaption className="px-4 py-3 text-xs md:text-sm text-text-secondary border-t border-border-subtle">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </motion.figure>
+                )
+              })}
             </div>
-          </motion.div>
+          </motion.section>
         )}
 
-        {/* CTA buttons */}
-        <motion.div
-          className="flex flex-wrap gap-4 mt-12"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          custom={0}
-        >
-          <Button
-            variant="primary"
-            icon
-            href={project.liveUrl}
-            external
-            aria-label={`Lihat demo ${project.title}`}
+        {/* 6. Link GitHub & Live Demo (jika ada) */}
+        {(project.liveUrl || githubUrl) && (
+          <motion.div
+            className="flex flex-wrap gap-4 mt-12"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            custom={0}
           >
-            <span className="flex items-center gap-2">
-              <ExternalLink size={16} />
-              Live Demo
-            </span>
-          </Button>
-          {project.sourceUrl && (
-            <Button
-              variant="secondary"
-              href={project.sourceUrl}
-              external
-              aria-label={`Lihat kode sumber ${project.title}`}
-            >
-              <span className="flex items-center gap-2">
-                <Code size={16} />
-                Source Code
-              </span>
-            </Button>
-          )}
-        </motion.div>
+            {project.liveUrl && (
+              <Button
+                variant="primary"
+                icon
+                href={project.liveUrl}
+                external
+                aria-label={`Lihat demo ${project.title}`}
+              >
+                <span className="flex items-center gap-2">
+                  <ExternalLink size={16} />
+                  Live Demo
+                </span>
+              </Button>
+            )}
+            {githubUrl && (
+              <Button
+                variant={project.liveUrl ? "secondary" : "primary"}
+                href={githubUrl}
+                external
+                aria-label={`Lihat repository GitHub ${project.title}`}
+              >
+                <span className="flex items-center gap-2">
+                  <GithubIcon size={16} />
+                  GitHub Repository
+                </span>
+              </Button>
+            )}
+          </motion.div>
+        )}
 
         {/* Prev / Next navigation */}
         <nav
