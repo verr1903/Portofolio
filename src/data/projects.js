@@ -1,29 +1,11 @@
-// Data project — ganti dengan data asli
-// Menambah project baru cukup tambahkan satu objek ke array ini
-// dan taruh gambar/video di public/images/projects/<slug>/
-//
-// Struktur tiap project:
-//  - slug, title, shortDescription, role, year, thumbnail
-//  - summary: string (Ringkasan Proyek)
-//  - problems: Array<{ title: string, description: string } | string> (Permasalahan)
-//  - solution: {
-//      intro?: string,
-//      items?: Array<{ title: string, description: string } | string>,
-//      highlight?: { label: string, items: string[] }
-//    } (Solusi & Implementasi)
-//  - techStack: string[] (Teknologi yang Digunakan)
-//  - media: Array<{ type: "image" | "video", src: string, poster?: string, caption?: string }>
-//  - githubUrl?: string (Link repository GitHub jika ada)
-//  - liveUrl?: string (Link demo jika ada)
-
 const projects = [
   {
     slug: "deteksi-aktivitas-manusia-cnn",
-    title: "Deteksi Aktivitas Manusia Berbasis CNN",
+    title: "Deteksi Aktivitas Manusia Berbasis - (ActScan)",
     shortDescription:
       "Sistem berbasis Convolutional Neural Network (CNN) untuk mendeteksi dan mengklasifikasikan 8 aktivitas manusia dari gambar statis maupun kamera langsung secara real-time.",
     summary:
-      "Sistem berbasis Convolutional Neural Network (CNN) untuk mendeteksi dan mengklasifikasikan aktivitas manusia secara otomatis melalui antarmuka web. Dikembangkan sebagai proyek kelompok mata kuliah Deep Learning (Semester 6), sistem ini mendukung klasifikasi dari gambar statis maupun umpan kamera langsung (real-time).",
+      "Sistem berbasis Convolutional Neural Network (CNN) untuk mendeteksi dan mengklasifikasikan aktivitas manusia secara otomatis melalui antarmuka web. Dikembangkan sebagai proyek mata kuliah Deep Learning (Semester 6), sistem ini mendukung klasifikasi dari gambar statis maupun umpan kamera langsung (real-time).",
     problems: [
       {
         title: "Pemantauan manual yang kurang efisien",
@@ -61,151 +43,111 @@ const projects = [
             "Mengakses kamera laptop atau ponsel untuk melakukan deteksi dan klasifikasi aktivitas secara real-time.",
         },
       ],
-      
     },
     techStack: ["Python", "TensorFlow / Keras", "CNN", "OpenCV", "Flask / Web"],
     role: "Deep Learning & Web Developer",
     year: "2025",
-    thumbnail: "/images/projects/deteksi-aktivitas-manusia-cnn/thumb.webp",
+    thumbnail: "/images/projects/deteksi-aktivitas-manusia-cnn/1754617865670.webp",
     media: [
-      // Anda bisa menambahkan sebanyak mungkin gambar maupun video (MP4/WebM atau URL YouTube)
-      // Taruh file di folder: public/images/projects/deteksi-aktivitas-manusia-cnn/
       {
         type: "image",
-        src: "/images/projects/deteksi-aktivitas-manusia-cnn/beranda.webp",
-        caption: "Halaman Beranda & Panduan Sistem",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/1754617865670.webp",
+        caption: "Halaman Beranda",
       },
       {
         type: "image",
-        src: "/images/projects/deteksi-aktivitas-manusia-cnn/upload-gambar.webp",
-        caption: "Halaman Upload Gambar & Hasil Prediksi",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/175461787842.webp",
+        caption: "Halaman Upload Gambar",
       },
       {
         type: "image",
-        src: "/images/projects/deteksi-aktivitas-manusia-cnn/kamera-langsung.webp",
-        caption: "Halaman Kamera Langsung (Real-Time)",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/1754617904990.webp",
+        caption: "Hasil Prediksi gambar",
+      },
+      {
+        type: "image",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/1754619269953.webp",
+        caption: "Halaman Kamera langsung",
       },
       {
         type: "video",
-        src: "/images/projects/deteksi-aktivitas-manusia-cnn/demo.mp4",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/ActScan - Live.mp4",
         caption: "Video Demo Klasifikasi Aktivitas Manusia",
       },
     ],
-    githubUrl: "https://github.com/username/deteksi-aktivitas-cnn",
+    githubUrl: "https://github.com/verr1903/ActScan",
     liveUrl: "",
   },
   {
-    slug: "sistem-manajemen-tugas",
-    title: "Sistem Manajemen Tugas",
+    slug: "website-pondok-pesantren-abudarda",
+    title: "Website Resmi & Sistem PSB Pondok Pesantren Abu AdDarda",
     shortDescription:
-      "Aplikasi manajemen tugas berbasis web dengan fitur drag-and-drop, kolaborasi tim, dan notifikasi real-time.",
+      "Website resmi dan sistem Penerimaan Santri Baru (PSB) online berbasis Laravel 11 untuk Pondok Pesantren Abu AdDarda Pekanbaru dalam program PKM.",
     summary:
-      "Sistem Manajemen Tugas adalah aplikasi produktivitas yang membantu tim mengelola alur kerja secara efisien. Dengan antarmuka drag-and-drop yang intuitif, pengguna dapat memindahkan tugas antar kolom status, menugaskan anggota tim, dan memantau kemajuan project secara real-time.",
+      "Aplikasi web resmi Pondok Pesantren Abu AdDarda Pekanbaru yang dibangun menggunakan Laravel 11 sebagai bagian dari Program Pengabdian kepada Masyarakat (PKM). Sistem ini menghadirkan portal informasi publik pesantren, alur Penerimaan Santri Baru (PSB) secara online dengan dukungan ekspor/impor Excel, modul kantin, serta dashboard admin berbasis multi-role.",
     problems: [
       {
-        title: "Koordinasi tugas tim yang terpecah",
+        title: "Akses informasi pesantren yang masih terbatas",
         description:
-          "Pelacakan progres pekerjaan lewat spreadsheet atau pesan singkat sering membuat status tugas tidak sinkron antar anggota tim.",
+          "Calon santri, orang tua, dan masyarakat membutuhkan portal terpusat untuk mengakses profil yayasan, sejarah, kurikulum SMP/SMA, program Reguler dan Takhassush, bidang Tahfidz, kesantrian, berita, serta pengumuman resmi.",
       },
       {
-        title: "Pembaruan status tidak real-time",
+        title: "Administrasi pendaftaran santri baru secara manual",
         description:
-          "Anggota tim perlu memuat ulang halaman atau menanyakan progres secara manual untuk mengetahui perubahan tugas.",
+          "Proses Penerimaan Santri Baru (PSB) yang belum terdigitalisasi menyulitkan calon santri saat mengisi maupun memperbarui data formulir, serta memperlambat rekapitulasi panitia.",
+      },
+      {
+        title: "Pengelolaan konten lintas bidang oleh banyak pengelola",
+        description:
+          "Pesantren memiliki beberapa unit pengelola (admin utama, kurikulum, tahfidz, dan kesantrian) sehingga dibutuhkan pembagian hak akses agar pembaruan informasi berjalan tertib dan terstruktur.",
       },
     ],
     solution: {
       intro:
-        "Dikembangkan aplikasi web kolaboratif dengan sinkronisasi real-time berbasis WebSocket dan papan kanban interaktif:",
+        "Kami membangun platform web terintegrasi berbasis Laravel 11 dan Blade dengan beberapa modul utama:",
       items: [
         {
-          title: "Board Kanban Drag-and-Drop",
+          title: "Portal Profil, Akademik & Informasi Publik",
           description:
-            "Memudahkan pemindahan tugas antar tahapan kerja (To Do, In Progress, Done) secara visual.",
+            "Menyajikan halaman beranda dinamis (slideshow, sejarah, yayasan, fasilitas, kegiatan, prestasi), informasi program studi (Reguler & Takhassush), kurikulum SMP/SMA, bidang Tahfidz & Kesantrian, serta halaman berita dan pengumuman.",
         },
         {
-          title: "Kolaborasi & Notifikasi Real-Time",
+          title: "Sistem Penerimaan Santri Baru (PSB) Online",
           description:
-            "Setiap perubahan tugas dan pengingat tenggat langsung tersinkronisasi ke seluruh anggota tim melalui Socket.io.",
+            "Menyediakan halaman alur PSB, pengisian formulir pendaftaran calon santri baru, pembaruan data formulir oleh pendaftar, halaman penyelesaian pendaftaran, serta fitur Export dan Import Excel menggunakan Maatwebsite Excel untuk memudahkan rekap data panitia.",
         },
         {
-          title: "Laporan Kemajuan & Kalender",
+          title: "Dashboard Admin Multi-Role",
           description:
-            "Menyediakan ringkasan progres project serta tampilan jadwal deadline yang terintegrasi.",
+            "Mengatur hak akses pengguna dengan middleware khusus per bidang (admin utama, kurikulum, tahfidz, dan kesantrian) disertai manajemen akun staf dan orang tua serta pengelolaan seluruh konten situs secara dinamis.",
+        },
+        {
+          title: "Modul Kantin & Profil Pengguna",
+          description:
+            "Menyediakan halaman manajemen kantin (top up, tarik saldo, riwayat transaksi, ubah kata sandi) serta halaman profil pengguna yang dapat diperbarui.",
         },
       ],
     },
-    techStack: ["React", "Node.js", "Socket.io", "MongoDB"],
-    role: "Front-end Developer",
-    year: "2025",
-    thumbnail: "/images/projects/sistem-manajemen-tugas/thumb.webp",
+    techStack: [
+      "Laravel 11",
+      "PHP 8.2",
+      "Blade",
+      "Bootstrap 5",
+      "Sass",
+      "MySQL",
+      "Maatwebsite Excel",
+      "Vite",
+    ],
+    role: "Full-stack Web Developer (PKM)",
+    year: "2024",
+    thumbnail: "",
     media: [
-      {
-        type: "image",
-        src: "/images/projects/sistem-manajemen-tugas/1.webp",
-        caption: "Tampilan Board Kanban",
-      },
-      {
-        type: "image",
-        src: "/images/projects/sistem-manajemen-tugas/2.webp",
-        caption: "Detail Tugas & Kolaborasi",
-      },
+      // Taruh gambar/video hasil project di: public/images/projects/website-pondok-pesantren-abudarda/
+      // Contoh:
+      // { type: "image", src: "/images/projects/website-pondok-pesantren-abudarda/1.webp", caption: "Halaman Beranda" },
     ],
-    githubUrl: "",
-    liveUrl: "https://contoh-tugas.com",
-  },
-  {
-    slug: "landing-page-startup",
-    title: "Landing Page Startup",
-    shortDescription:
-      "Landing page berkecepatan tinggi untuk startup teknologi dengan animasi scroll dan desain bold.",
-    summary:
-      "Landing Page Startup adalah website pemasaran satu halaman yang dirancang untuk menarik perhatian pengunjung dalam hitungan detik. Memakai animasi scroll yang halus, tipografi bold, dan palet warna yang kuat, halaman ini berhasil meningkatkan konversi pendaftaran pengguna baru.",
-    problems: [
-      {
-        title: "Tingkat konversi halaman awal rendah",
-        description:
-          "Informasi produk sebelumnya terlalu padat dan kurang menonjolkan proposisi nilai utama secara visual.",
-      },
-      {
-        title: "Performa & SEO kurang optimal",
-        description:
-          "Waktu muat halaman yang lambat pada perangkat seluler mengurangi retensi pengunjung sebelum mencapai tombol pendaftaran.",
-      },
-    ],
-    solution: {
-      intro:
-        "Merancang ulang halaman pemasaran dengan arsitektur modern yang berfokus pada kecepatan muat dan narasi visual:",
-      items: [
-        {
-          title: "Animasi Scroll Berbasis Viewport",
-          description:
-            "Menuntun perhatian pengunjung secara bertahap dari pengenalan produk hingga ajakan bertindak (CTA).",
-        },
-        {
-          title: "Optimasi Performa & SEO",
-          description:
-            "Menggunakan Next.js dan aset terkompresi untuk mencapai skor performa tinggi serta indeksasi mesin pencari yang baik.",
-        },
-        {
-          title: "Form Pendaftaran & Testimoni",
-          description:
-            "Menyediakan carousel testimoni interaktif dan formulir pendaftaran yang responsif di perangkat mobile.",
-        },
-      ],
-    },
-    techStack: ["Next.js", "Framer Motion", "Tailwind CSS"],
-    role: "Front-end Developer",
-    year: "2025",
-    thumbnail: "/images/projects/landing-page-startup/thumb.webp",
-    media: [
-      {
-        type: "image",
-        src: "/images/projects/landing-page-startup/1.webp",
-        caption: "Tampilan Utama Landing Page",
-      },
-    ],
-    githubUrl: "https://github.com/username/landing-startup",
-    liveUrl: "https://contoh-startup.com",
+    githubUrl: "https://github.com/verr1903/abudarda",
+    liveUrl: "",
   },
 ]
 
