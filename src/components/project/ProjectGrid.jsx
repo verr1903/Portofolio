@@ -1,28 +1,26 @@
 import { motion } from "framer-motion"
 import ProjectCard from "./ProjectCard"
+import InfiniteCarousel from "../ui/InfiniteCarousel"
+
+const easeSmooth = [0.22, 1, 0.36, 1]
 
 /**
- * ProjectGrid — Grid responsif untuk project cards.
- * Desktop: 3 kolom, tablet: 2 kolom, mobile: 1 kolom.
- * Cards muncul berurutan dengan stagger saat masuk viewport.
+ * ProjectGrid — Carousel responsif 3 kartu (desktop) / 2 (tablet) / 1 (mobile)
+ * untuk project cards dengan panah samping dan infinite loop.
  */
 export default function ProjectGrid({ projects }) {
   return (
     <motion.div
-      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8"
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: { staggerChildren: 0.12 },
-        },
-      }}
+      transition={{ duration: 0.6, ease: easeSmooth }}
     >
-      {projects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} index={i} />
-      ))}
+      <InfiniteCarousel
+        items={projects}
+        ariaLabel="Daftar project portofolio"
+        renderItem={(project) => <ProjectCard project={project} />}
+      />
     </motion.div>
   )
 }

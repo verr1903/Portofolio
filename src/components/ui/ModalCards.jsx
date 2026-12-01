@@ -12,10 +12,10 @@ import {
   ZoomOut,
 } from "lucide-react"
 import ImageWithSkeleton from "./ImageWithSkeleton"
+import InfiniteCarousel from "./InfiniteCarousel"
 import Chip from "./Chip"
 import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 
-const easeSmooth = [0.22, 1, 0.36, 1]
 const MIN_ZOOM = 1
 const MAX_ZOOM = 3
 const ZOOM_STEP = 0.4
@@ -44,22 +44,13 @@ function CredentialCard({ item, index, onOpen, prefersReduced }) {
     <motion.button
       ref={cardRef}
       type="button"
-      layout={!prefersReduced}
       onClick={onOpen}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, visible: false }))}
-      initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-      transition={{
-        duration: prefersReduced ? 0.01 : 0.45,
-        ease: easeSmooth,
-        delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.3),
-      }}
       whileHover={prefersReduced ? undefined : { y: -6 }}
       whileTap={prefersReduced ? undefined : { scale: 0.985 }}
       aria-label={`Buka detail kredensial ${item.title}`}
-      className="group relative text-left rounded-2xl overflow-hidden bg-surface-card border border-border-subtle
+      className="group relative h-full w-full text-left rounded-2xl overflow-hidden bg-surface-card border border-border-subtle
                  hover:border-accent/45 hover:shadow-[0_14px_38px_rgba(23,23,23,0.08),0_0_28px_rgba(184,149,82,0.14)]
                  transition-all duration-300 cursor-pointer flex flex-col
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -386,26 +377,22 @@ export default function ModalCards({ items = [] }) {
 
   return (
     <>
-      {/* Grid Card */}
-      <motion.div
-        layout={!prefersReduced}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-      >
-        <AnimatePresence mode="popLayout">
-          {items.map((item, i) => (
-            <CredentialCard
-              key={item.id}
-              item={item}
-              index={i}
-              prefersReduced={prefersReduced}
-              onOpen={() => {
-                setActiveIndex(i)
-                setIsZoomed(false)
-              }}
-            />
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      {/* Carousel 3-per-view dengan infinite loop */}
+      <InfiniteCarousel
+        items={items}
+        ariaLabel="Daftar kredensial dan sertifikasi"
+        renderItem={(item, realIndex) => (
+          <CredentialCard
+            item={item}
+            index={realIndex}
+            prefersReduced={prefersReduced}
+            onOpen={() => {
+              setActiveIndex(realIndex)
+              setIsZoomed(false)
+            }}
+          />
+        )}
+      />
 
       {/* Portal ke document.body agar fixed selalu tepat di tengah viewport (bebas dari transform StickySection/SectionReveal) */}
       {typeof document !== "undefined" &&
