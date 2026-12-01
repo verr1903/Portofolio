@@ -1,6 +1,12 @@
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useParams, Link } from "react-router-dom"
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion"
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +17,11 @@ import {
   FileText,
   Lightbulb,
   Image as ImageIcon,
+  Maximize2,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  VideoOff,
 } from "lucide-react"
 import projects from "../data/projects"
 import NotFound from "./NotFound"
@@ -62,6 +73,66 @@ function getEmbedVideoUrl(url) {
   return null
 }
 
+/** Deteksi apakah URL mengarah ke file video */
+function isVideoSource(src = "") {
+  return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(src) || Boolean(getEmbedVideoUrl(src))
+}
+
+/** Menormalkan daftar media dari `media`, `images`, dan `videos` */
+function normalizeMediaItems(project) {
+  const raw = []
+
+  if (Array.isArray(project.media)) {
+    project.media.forEach((entry, i) => {
+      if (typeof entry === "string") {
+        raw.push({
+          type: isVideoSource(entry) ? "video" : "image",
+          src: entry,
+          caption: `${project.title} media ${i + 1}`,
+        })
+      } else if (entry && entry.src) {
+        raw.push({
+          type: entry.type || (isVideoSource(entry.src) ? "video" : "image"),
+          src: entry.src,
+          poster: entry.poster,
+          caption: entry.caption,
+        })
+      }
+    })
+  }
+
+  if (Array.isArray(project.images)) {
+    project.images.forEach((entry, i) => {
+      const src = typeof entry === "string" ? entry : entry?.src
+      if (!src) return
+      raw.push({
+        type: "image",
+        src,
+        caption:
+          (typeof entry === "object" && entry.caption) ||
+          `${project.title} screenshot ${i + 1}`,
+      })
+    })
+  }
+
+  if (Array.isArray(project.videos)) {
+    project.videos.forEach((entry, i) => {
+      const src = typeof entry === "string" ? entry : entry?.src
+      if (!src) return
+      raw.push({
+        type: "video",
+        src,
+        poster: typeof entry === "object" ? entry.poster : undefined,
+        caption:
+          (typeof entry === "object" && entry.caption) ||
+          `${project.title} video ${i + 1}`,
+      })
+    })
+  }
+
+  return raw
+}
+
 /**
  * SectionHeading — Heading tiap bagian detail project dengan ikon konsisten.
  */
@@ -77,29 +148,94 @@ function SectionHeading({ icon: Icon, children }) {
 }
 
 /**
+ * VideoPlayer — Menampilkan video lokal MP4/WebM atau embed YouTube,
+ * dengan fallback rapi jika file video belum tersedia.
+ */
+function VideoPlayer({ src, poster, title, className = "" }) {
+  const [error, setError] = useState(false)
+  const embedUrl = getEmbedVideoUrl(src)
+
+  if (embedUrl) {
+    return (
+      <div className={className} style={{ aspectRatio: "16/10" }}>
+        <iframe
+          src={embedUrl}
+          title={title}
+          className="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div
+        className={`w-full flex flex-col items-center justify-center gap-2 bg-surface-card text-text-secondary p-4 text-center ${className}`}
+        style={{ aspectRatio: "16/10" }}
+      >
+        <VideoOff size={24} className="opacity-50" />
+        <span className="text-xs opacity-70">Preview video belum tersedia</span>
+      </div>
+    )
+  }
+
+  return (
+    <video
+      src={src}
+      poster={poster}
+      controls
+      playsInline
+      preload="metadata"
+      onError={() => setError(true)}
+      className={`w-full object-cover bg-black/5 ${className}`}
+      style={{ aspectRatio: "16/10" }}
+    />
+  )
+}
+
+/**
  * ProjectDetail — Halaman detail project (/projects/:slug).
  */
 export default function ProjectDetail() {
   const { slug } = useParams()
   const projectIndex = projects.findIndex((p) => p.slug === slug)
   const project = projects[projectIndex]
+  const [lightboxIndex, setLightboxIndex] = useState(null)
 
   const summaryText = project?.summary || project?.description || ""
 
   // SEO per halaman
   useSEO(project?.title, project?.shortDescription || summaryText.slice(0, 160))
 
-  if (!project) return <NotFound />
+  const mediaItems = project ? normalizeMediaItems(project) : []
 
-  // Normalisasi media (mendukung format `media` array maupun `images` lama)
-  const mediaItems =
-    project.media && project.media.length > 0
-      ? project.media
-      : (project.images || []).map((src, i) => ({
-          type: "image",
-          src,
-          caption: `${project.title} screenshot ${i + 1}`,
-        }))
+  // Keyboard navigation untuk lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null)
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev !== null ? (prev + 1) % mediaItems.length : null
+        )
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev !== null
+            ? (prev - 1 + mediaItems.length) % mediaItems.length
+            : null
+        )
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [lightboxIndex, mediaItems.length])
+
+  if (!project) return <NotFound />
 
   const githubUrl = project.githubUrl || project.sourceUrl
 
@@ -107,6 +243,9 @@ export default function ProjectDetail() {
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null
   const nextProject =
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null
+
+  const activeLightboxItem =
+    lightboxIndex !== null ? mediaItems[lightboxIndex] : null
 
   return (
     <main className="min-h-screen pt-24 pb-16">
@@ -362,39 +501,25 @@ export default function ProjectDetail() {
               </SectionHeading>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              {mediaItems.map((item, i) => {
-                const embedUrl =
-                  item.type === "video" ? getEmbedVideoUrl(item.src) : null
-
-                return (
-                  <motion.figure
-                    key={i}
-                    className="rounded-2xl overflow-hidden border border-border-subtle bg-surface-card"
-                    variants={fadeUp}
-                  >
-                    {item.type === "video" ? (
-                      embedUrl ? (
-                        <div style={{ aspectRatio: "16/10" }}>
-                          <iframe
-                            src={embedUrl}
-                            title={item.caption || `${project.title} video ${i + 1}`}
-                            className="w-full h-full border-0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        </div>
-                      ) : (
-                        <video
-                          src={item.src}
-                          poster={item.poster}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          className="w-full object-cover"
-                          style={{ aspectRatio: "16/10" }}
-                        />
-                      )
-                    ) : (
+              {mediaItems.map((item, i) => (
+                <motion.figure
+                  key={i}
+                  className="group relative rounded-2xl overflow-hidden border border-border-subtle bg-surface-card"
+                  variants={fadeUp}
+                >
+                  {item.type === "video" ? (
+                    <VideoPlayer
+                      src={item.src}
+                      poster={item.poster}
+                      title={item.caption || `${project.title} video ${i + 1}`}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(i)}
+                      aria-label={`Perbesar ${item.caption || `gambar ${i + 1}`}`}
+                      className="relative block w-full text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
                       <ImageWithSkeleton
                         src={item.src}
                         alt={
@@ -402,16 +527,35 @@ export default function ProjectDetail() {
                         }
                         aspectRatio="16/10"
                         className="w-full"
+                        imgClassName="transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                    )}
-                    {item.caption && (
-                      <figcaption className="px-4 py-3 text-xs md:text-sm text-text-secondary border-t border-border-subtle">
-                        {item.caption}
-                      </figcaption>
-                    )}
-                  </motion.figure>
-                )
-              })}
+                      <span
+                        className="absolute top-3 right-3 z-20 flex items-center justify-center w-9 h-9 rounded-full
+                                   bg-bg-primary/85 text-text-primary border border-border-subtle backdrop-blur-sm
+                                   opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                        aria-hidden="true"
+                      >
+                        <Maximize2 size={15} />
+                      </span>
+                    </button>
+                  )}
+                  {item.caption && (
+                    <figcaption className="px-4 py-3 text-xs md:text-sm text-text-secondary border-t border-border-subtle flex items-center justify-between gap-2">
+                      <span>{item.caption}</span>
+                      {item.type === "video" && (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIndex(i)}
+                          aria-label={`Perbesar ${item.caption}`}
+                          className="text-xs text-accent hover:underline shrink-0 cursor-pointer"
+                        >
+                          Perbesar
+                        </button>
+                      )}
+                    </figcaption>
+                  )}
+                </motion.figure>
+              ))}
             </div>
           </motion.section>
         )}
@@ -502,6 +646,101 @@ export default function ProjectDetail() {
           </div>
         </nav>
       </div>
+
+      {/* Lightbox Modal untuk Gambar & Video */}
+      <AnimatePresence>
+        {activeLightboxItem && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeLightboxItem.caption || "Preview media"}
+          >
+            <motion.div
+              className="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl"
+              initial={{ scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.25, ease: easeSmooth }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-border-subtle">
+                <p className="text-sm font-medium text-text-primary truncate">
+                  {activeLightboxItem.caption || project.title}
+                </p>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="text-xs text-text-secondary">
+                    {lightboxIndex + 1} / {mediaItems.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(null)}
+                    aria-label="Tutup preview"
+                    className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-surface-card transition-colors cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="relative bg-black/5">
+                {activeLightboxItem.type === "video" ? (
+                  <VideoPlayer
+                    src={activeLightboxItem.src}
+                    poster={activeLightboxItem.poster}
+                    title={activeLightboxItem.caption || project.title}
+                  />
+                ) : (
+                  <img
+                    src={activeLightboxItem.src}
+                    alt={activeLightboxItem.caption || project.title}
+                    className="w-full max-h-[75vh] object-contain mx-auto"
+                  />
+                )}
+
+                {/* Prev / Next arrows */}
+                {mediaItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIndex(
+                          (lightboxIndex - 1 + mediaItems.length) %
+                            mediaItems.length
+                        )
+                      }
+                      aria-label="Media sebelumnya"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full
+                                 bg-bg-primary/90 text-text-primary border border-border-subtle shadow-md
+                                 hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft size={20} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIndex((lightboxIndex + 1) % mediaItems.length)
+                      }
+                      aria-label="Media berikutnya"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full
+                                 bg-bg-primary/90 text-text-primary border border-border-subtle shadow-md
+                                 hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                  </>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   )
 }

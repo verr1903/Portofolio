@@ -61,28 +61,35 @@ const projects = [
             "Mengakses kamera laptop atau ponsel untuk melakukan deteksi dan klasifikasi aktivitas secara real-time.",
         },
       ],
-      highlight: {
-        label: "Kelas Aktivitas yang Dikenali",
-        items: [
-          "Menelpon",
-          "Minum",
-          "Makan",
-          "Berkelahi",
-          "Berpelukan",
-          "Berlari",
-          "Duduk",
-          "Tidur",
-        ],
-      },
+      
     },
     techStack: ["Python", "TensorFlow / Keras", "CNN", "OpenCV", "Flask / Web"],
     role: "Deep Learning & Web Developer",
     year: "2025",
     thumbnail: "/images/projects/deteksi-aktivitas-manusia-cnn/thumb.webp",
     media: [
-      // Tambahkan gambar atau video hasil project di sini:
-      // { type: "image", src: "/images/projects/deteksi-aktivitas-manusia-cnn/1.webp", caption: "Halaman Upload Gambar" },
-      // { type: "video", src: "/images/projects/deteksi-aktivitas-manusia-cnn/demo.mp4", caption: "Demo Kamera Langsung" },
+      // Anda bisa menambahkan sebanyak mungkin gambar maupun video (MP4/WebM atau URL YouTube)
+      // Taruh file di folder: public/images/projects/deteksi-aktivitas-manusia-cnn/
+      {
+        type: "image",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/beranda.webp",
+        caption: "Halaman Beranda & Panduan Sistem",
+      },
+      {
+        type: "image",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/upload-gambar.webp",
+        caption: "Halaman Upload Gambar & Hasil Prediksi",
+      },
+      {
+        type: "image",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/kamera-langsung.webp",
+        caption: "Halaman Kamera Langsung (Real-Time)",
+      },
+      {
+        type: "video",
+        src: "/images/projects/deteksi-aktivitas-manusia-cnn/demo.mp4",
+        caption: "Video Demo Klasifikasi Aktivitas Manusia",
+      },
     ],
     githubUrl: "https://github.com/username/deteksi-aktivitas-cnn",
     liveUrl: "",

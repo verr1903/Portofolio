@@ -1,10 +1,12 @@
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { ImageOff } from "lucide-react"
 import Skeleton from "./Skeleton"
 
 /**
  * ImageWithSkeleton — Menampilkan skeleton shimmer saat gambar belum dimuat,
  * lalu fade-in ke gambar asli setelah onLoad terpicu.
+ * Jika gambar gagal dimuat, menampilkan placeholder rapi.
  *
  * Props:
  *  - src: URL gambar
@@ -23,6 +25,7 @@ export default function ImageWithSkeleton({
   ...rest
 }) {
   const [loaded, setLoaded] = useState(false)
+  const [error, setError] = useState(false)
 
   return (
     <div
@@ -31,7 +34,7 @@ export default function ImageWithSkeleton({
     >
       {/* Skeleton placeholder */}
       <AnimatePresence>
-        {!loaded && (
+        {!loaded && !error && (
           <motion.div
             className="absolute inset-0 z-10"
             initial={{ opacity: 1 }}
@@ -43,18 +46,26 @@ export default function ImageWithSkeleton({
         )}
       </AnimatePresence>
 
-      {/* Actual image */}
-      <motion.img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onLoad={() => setLoaded(true)}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: loaded ? 1 : 0 }}
-        transition={{ duration: 0.5 }}
-        className={`w-full h-full object-cover ${imgClassName}`}
-        {...rest}
-      />
+      {/* Fallback jika gambar belum tersedia */}
+      {error ? (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-surface-card text-text-secondary p-4 text-center">
+          <ImageOff size={24} className="opacity-50" />
+          <span className="text-xs opacity-70">Preview gambar belum tersedia</span>
+        </div>
+      ) : (
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          onError={() => setError(true)}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: loaded ? 1 : 0 }}
+          transition={{ duration: 0.5 }}
+          className={`w-full h-full object-cover ${imgClassName}`}
+          {...rest}
+        />
+      )}
     </div>
   )
 }
