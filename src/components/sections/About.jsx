@@ -22,7 +22,7 @@ import MagneticWrap from "../ui/MagneticWrap"
 import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 
 const easeSmooth = [0.22, 1, 0.36, 1]
-const CV_URL = "/CV/Cv%20-%20Verry%20Adrian.pdf"
+const CV_URL = "/PDF/CV/Cv%20-%20Verry%20Adrian.pdf"
 const CV_DOWNLOAD_NAME = "CV - Verry Adrian.pdf"
 
 // Daftar keahlian berdasarkan CV
