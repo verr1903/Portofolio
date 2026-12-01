@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   Award,
@@ -199,7 +200,7 @@ function ImageZoomViewer({ item, onClose, prefersReduced }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[70] flex flex-col bg-black/92 backdrop-blur-md select-none"
+      className="fixed inset-0 z-[100] flex flex-col bg-black/92 backdrop-blur-md select-none"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -406,33 +407,39 @@ export default function ModalCards({ items = [] }) {
         </AnimatePresence>
       </motion.div>
 
-      {/* Layer 1: Detail Modal (Gambar utuh + Deskripsi) */}
-      <AnimatePresence>
-        {activeItem && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
-            onClick={() => setActiveIndex(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeItem.title}
-          >
-            <motion.div
-              key={activeItem.id}
-              initial={
-                prefersReduced ? false : { opacity: 0, scale: 0.94, y: 20 }
-              }
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={
-                prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 12 }
-              }
-              transition={modalTransition}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl my-auto rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl"
-            >
+      {/* Portal ke document.body agar fixed selalu tepat di tengah viewport (bebas dari transform StickySection/SectionReveal) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <>
+            {/* Layer 1: Detail Modal (Gambar utuh + Deskripsi) */}
+            <AnimatePresence>
+              {activeItem && (
+                <motion.div
+                  className="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 md:p-8 overflow-y-auto"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: prefersReduced ? 0.01 : 0.22 }}
+                  onClick={() => setActiveIndex(null)}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={activeItem.title}
+                >
+                  <motion.div
+                    key={activeItem.id}
+                    initial={
+                      prefersReduced ? false : { opacity: 0, scale: 0.94, y: 20 }
+                    }
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.95, y: 12 }
+                    }
+                    transition={modalTransition}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative w-full max-w-5xl max-h-[90dvh] rounded-3xl overflow-hidden bg-bg-primary border border-border-subtle shadow-2xl flex flex-col"
+                  >
               {/* Tombol tutup */}
               <button
                 type="button"
@@ -446,7 +453,7 @@ export default function ModalCards({ items = [] }) {
               </button>
 
               {/* Konten 2 Kolom di Desktop */}
-              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr]">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
                 {/* Kolom Kiri: Gambar Sertifikat Utuh (klik untuk zoom) */}
                 <div className="bg-surface-card border-b lg:border-b-0 lg:border-r border-border-subtle p-4 md:p-6 flex items-center justify-center">
                   <button
@@ -476,7 +483,7 @@ export default function ModalCards({ items = [] }) {
                 </div>
 
                 {/* Kolom Kanan: Deskripsi Lengkap & Navigasi */}
-                <div className="p-6 md:p-8 flex flex-col justify-between max-h-[80vh] overflow-y-auto">
+                <div className="p-6 md:p-8 flex flex-col justify-between lg:overflow-y-auto">
                   <div>
                     <div className="flex items-center gap-2 text-xs md:text-sm font-medium text-accent mb-2.5 pr-10">
                       <Award size={16} className="shrink-0" />
@@ -551,21 +558,24 @@ export default function ModalCards({ items = [] }) {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-      {/* Layer 2: Full-Screen Interactive Zoom Viewer */}
-      <AnimatePresence>
-        {activeItem && isZoomed && (
-          <ImageZoomViewer
-            item={activeItem}
-            prefersReduced={prefersReduced}
-            onClose={() => setIsZoomed(false)}
-          />
+            {/* Layer 2: Full-Screen Interactive Zoom Viewer */}
+            <AnimatePresence>
+              {activeItem && isZoomed && (
+                <ImageZoomViewer
+                  item={activeItem}
+                  prefersReduced={prefersReduced}
+                  onClose={() => setIsZoomed(false)}
+                />
+              )}
+            </AnimatePresence>
+          </>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   )
 }
