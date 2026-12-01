@@ -97,6 +97,19 @@ const credentials = [
       "Dokumen transkrip nilai akademik resmi Program Studi D4 Teknik Informatika di Politeknik Caltex Riau (2022–2026) yang merangkum capaian mata kuliah rekayasa perangkat lunak, pengembangan web, basis data, jaringan komputer, dan kecerdasan buatan dengan IPK akhir 3.63.",
     topics: ["D4 Teknik Informatika", "IPK 3.63", "Politeknik Caltex Riau"],
   },
+  {
+    id: "uji-kompetensi-bnsp-programmer",
+    category: "Akademik",
+    title: "Sertifikasi Uji Kompetensi BNSP — Skema Programmer (KOMPETEN)",
+    issuer: "LSP Politeknik Caltex Riau • BNSP",
+    pdf: "/PDF/kredensial/SK%20Penetapan%20Hasil%20Peserta%20Uji%20Kompetensi%2014%20juni2022.docx.pdf",
+    downloadName: "SK-Penetapan-Uji-Kompetensi-BNSP-Verry-Adrian.pdf",
+    shortDescription:
+      "Surat Keputusan resmi LSP P1 Politeknik Caltex Riau berlisensi BNSP yang menetapkan status KOMPETEN pada skema Programmer.",
+    description:
+      "Keputusan Direktur LSP Politeknik Caltex Riau (No. Lisensi BNSP-LSP-564-ID) Nomor 005/SK-LSP/PCR/2026 tentang Penetapan Hasil Uji Kompetensi Tahun 2026 di TUK Programming dan Database, yang menetapkan Verry Adrian (No. 186) dinyatakan KOMPETEN pada Skema Programmer.",
+    topics: ["BNSP", "LSP PCR", "Skema Programmer", "Kompeten"],
+  },
 ]
 
 export default credentials

@@ -6,6 +6,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Download,
+  ExternalLink,
+  FileText,
   RotateCcw,
   X,
   ZoomIn,
@@ -31,6 +34,7 @@ function clamp(value, min, max) {
 function CredentialCard({ item, index, onOpen, prefersReduced }) {
   const cardRef = useRef(null)
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, visible: false })
+  const isPdf = Boolean(item.pdf)
 
   const handleMouseMove = (e) => {
     if (prefersReduced || !cardRef.current) return
@@ -77,16 +81,35 @@ function CredentialCard({ item, index, onOpen, prefersReduced }) {
         }}
       />
 
-      {/* Preview gambar utuh (tanpa terpotong) */}
+      {/* Preview gambar utuh atau dokumen PDF */}
       <div className="relative w-full bg-bg-primary/80 border-b border-border-subtle p-3">
         <div className="relative rounded-xl overflow-hidden bg-white shadow-[inset_0_0_0_1px_rgba(23,23,23,0.05)]">
-          <ImageWithSkeleton
-            src={item.image}
-            alt={`Sertifikat ${item.title}`}
-            aspectRatio="16/11"
-            className="w-full"
-            imgClassName="!object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+          {isPdf ? (
+            <div
+              className="w-full flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-br from-[#F9F8F4] to-[#EFECE3] text-text-primary transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+              style={{ aspectRatio: "16/11" }}
+            >
+              <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-accent/15 text-accent border border-accent/25 shadow-sm">
+                <FileText size={28} />
+              </span>
+              <div className="text-center">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-accent text-bg-primary mb-1.5">
+                  Dokumen PDF
+                </span>
+                <p className="text-xs text-text-secondary">
+                  Klik untuk pratinjau &amp; unduh dokumen
+                </p>
+              </div>
+            </div>
+          ) : (
+            <ImageWithSkeleton
+              src={item.image}
+              alt={`Sertifikat ${item.title}`}
+              aspectRatio="16/11"
+              className="w-full"
+              imgClassName="!object-contain p-1.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          )}
         </div>
 
         {/* Badge nomor urut */}
@@ -441,33 +464,54 @@ export default function ModalCards({ items = [] }) {
 
               {/* Konten 2 Kolom di Desktop */}
               <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
-                {/* Kolom Kiri: Gambar Sertifikat Utuh (klik untuk zoom) */}
+                {/* Kolom Kiri: Gambar Sertifikat Utuh atau Pratinjau PDF */}
                 <div className="bg-surface-card border-b lg:border-b-0 lg:border-r border-border-subtle p-4 md:p-6 flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setIsZoomed(true)}
-                    aria-label={`Perbesar dan zoom sertifikat ${activeItem.title}`}
-                    className="group/img relative w-full h-full flex items-center justify-center rounded-2xl bg-white
-                               border border-border-subtle/80 p-3 md:p-4 cursor-zoom-in overflow-hidden
-                               hover:border-accent/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <img
-                      src={activeItem.image}
-                      alt={`Sertifikat ${activeItem.title}`}
-                      decoding="async"
-                      className="w-full max-h-[34vh] sm:max-h-[42vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
-                    />
-
-                    {/* Pill petunjuk zoom */}
-                    <span
-                      className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-                                 bg-bg-primary/95 text-text-primary border border-border-subtle shadow-md backdrop-blur-sm
-                                 group-hover/img:border-accent group-hover/img:text-accent transition-colors"
+                  {activeItem.pdf ? (
+                    <div className="relative w-full h-full min-h-[260px] sm:min-h-[340px] lg:min-h-[440px] flex flex-col rounded-2xl bg-white border border-border-subtle/80 overflow-hidden">
+                      <iframe
+                        src={activeItem.pdf}
+                        title={`Dokumen ${activeItem.title}`}
+                        className="w-full flex-1 border-0"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setIsZoomed(true)}
+                        aria-label={`Buka dokumen ${activeItem.title} layar penuh`}
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
+                                   bg-bg-primary/95 text-text-primary border border-border-subtle shadow-md backdrop-blur-sm
+                                   hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                      >
+                        <ZoomIn size={14} className="text-accent" />
+                        <span>Buka Layar Penuh</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setIsZoomed(true)}
+                      aria-label={`Perbesar dan zoom sertifikat ${activeItem.title}`}
+                      className="group/img relative w-full h-full flex items-center justify-center rounded-2xl bg-white
+                                 border border-border-subtle/80 p-3 md:p-4 cursor-zoom-in overflow-hidden
+                                 hover:border-accent/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      <ZoomIn size={14} className="text-accent" />
-                      <span>Klik untuk perbesar &amp; zoom</span>
-                    </span>
-                  </button>
+                      <img
+                        src={activeItem.image}
+                        alt={`Sertifikat ${activeItem.title}`}
+                        decoding="async"
+                        className="w-full max-h-[34vh] sm:max-h-[42vh] lg:max-h-[65vh] object-contain transition-transform duration-500 group-hover/img:scale-[1.02]"
+                      />
+
+                      {/* Pill petunjuk zoom */}
+                      <span
+                        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
+                                   bg-bg-primary/95 text-text-primary border border-border-subtle shadow-md backdrop-blur-sm
+                                   group-hover/img:border-accent group-hover/img:text-accent transition-colors"
+                      >
+                        <ZoomIn size={14} className="text-accent" />
+                        <span>Klik untuk perbesar &amp; zoom</span>
+                      </span>
+                    </button>
+                  )}
                 </div>
 
                 {/* Kolom Kanan: Deskripsi Lengkap & Navigasi */}
@@ -502,15 +546,39 @@ export default function ModalCards({ items = [] }) {
 
                   {/* Aksi & Navigasi antar kredensial */}
                   <div className="pt-5 border-t border-border-subtle flex flex-wrap items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setIsZoomed(true)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
-                                 bg-accent text-bg-primary hover:opacity-90 transition-opacity cursor-pointer"
-                    >
-                      <ZoomIn size={15} />
-                      <span>Lihat Full &amp; Zoom</span>
-                    </button>
+                    {activeItem.pdf ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setIsZoomed(true)}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
+                                     bg-accent text-bg-primary hover:opacity-90 transition-opacity cursor-pointer"
+                        >
+                          <FileText size={15} />
+                          <span>Layar Penuh</span>
+                        </button>
+                        <a
+                          href={activeItem.pdf}
+                          download={activeItem.downloadName || true}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs md:text-sm font-medium
+                                     border border-border-subtle bg-surface-card text-text-primary
+                                     hover:border-accent hover:text-accent transition-colors"
+                        >
+                          <Download size={15} />
+                          <span>Unduh</span>
+                        </a>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setIsZoomed(true)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
+                                   bg-accent text-bg-primary hover:opacity-90 transition-opacity cursor-pointer"
+                      >
+                        <ZoomIn size={15} />
+                        <span>Lihat Full &amp; Zoom</span>
+                      </button>
+                    )}
 
                     {items.length > 1 && (
                       <div className="flex items-center gap-2 ml-auto">
@@ -551,14 +619,79 @@ export default function ModalCards({ items = [] }) {
               )}
             </AnimatePresence>
 
-            {/* Layer 2: Full-Screen Interactive Zoom Viewer */}
+            {/* Layer 2: Full-Screen Interactive Zoom Viewer / PDF Viewer */}
             <AnimatePresence>
               {activeItem && isZoomed && (
-                <ImageZoomViewer
-                  item={activeItem}
-                  prefersReduced={prefersReduced}
-                  onClose={() => setIsZoomed(false)}
-                />
+                activeItem.pdf ? (
+                  <motion.div
+                    className="fixed inset-0 z-[100] flex flex-col bg-black/92 backdrop-blur-md"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: prefersReduced ? 0.01 : 0.2 }}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={`Dokumen PDF ${activeItem.title}`}
+                    onClick={() => setIsZoomed(false)}
+                  >
+                    <div
+                      className="flex items-center justify-between gap-4 px-4 md:px-8 py-3.5 border-b border-white/10 bg-black/50 text-white"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs text-[#B89552] font-medium truncate">
+                          {activeItem.issuer}
+                        </p>
+                        <h4 className="font-heading font-semibold text-sm md:text-base truncate">
+                          {activeItem.title}
+                        </h4>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <a
+                          href={activeItem.pdf}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/15 transition-colors"
+                        >
+                          <ExternalLink size={14} />
+                          <span className="hidden sm:inline">Tab Baru</span>
+                        </a>
+                        <a
+                          href={activeItem.pdf}
+                          download={activeItem.downloadName || true}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#B89552] text-black hover:opacity-90 transition-opacity"
+                        >
+                          <Download size={14} />
+                          <span>Unduh</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => setIsZoomed(false)}
+                          aria-label="Tutup tampilan PDF"
+                          className="p-2 rounded-lg border border-white/15 bg-white/10 hover:bg-[#B89552] hover:border-[#B89552] hover:text-black transition-colors cursor-pointer"
+                        >
+                          <X size={18} />
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      className="flex-1 p-3 md:p-6"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <iframe
+                        src={activeItem.pdf}
+                        title={activeItem.title}
+                        className="w-full h-full rounded-xl bg-white border-0"
+                      />
+                    </div>
+                  </motion.div>
+                ) : (
+                  <ImageZoomViewer
+                    item={activeItem}
+                    prefersReduced={prefersReduced}
+                    onClose={() => setIsZoomed(false)}
+                  />
+                )
               )}
             </AnimatePresence>
           </>,
