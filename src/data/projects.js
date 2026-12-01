@@ -1,5 +1,109 @@
 const projects = [
   {
+    slug: "jaqyuu-ecommerce-umkm",
+    title: "Website E-Commerce UMKM Jaqyuu (Proyek Akhir)",
+    shortDescription:
+      "Website e-commerce berbasis Laravel 12, Tailwind CSS 4, dan Midtrans untuk UMKM fashion Jaqyuu dengan pendekatan metode Prototyping serta evaluasi UX (USE Questionnaire & UEQ).",
+    summary:
+      "Proyek Akhir perkuliahan saya berupa perancangan dan pembangunan website e-commerce untuk UMKM fashion Jaqyuu (MTC Mall Panam) yang menjual baju, sweater, dan hoodie. Sistem dikembangkan menggunakan metode Prototyping agar selaras dengan kebutuhan owner, karyawan, dan pelanggan, serta dievaluasi menggunakan USE Questionnaire dan User Experience Questionnaire (UEQ). Platform ini mengintegrasikan katalog produk responsif, login Google (Socialite), keranjang belanja, pembayaran online Midtrans, hingga manajemen pesanan online/offline dan laporan penjualan Excel.",
+    problems: [
+      {
+        title: "Pengelolaan pesanan, stok, dan transaksi masih manual",
+        description:
+          "Sebelumnya Jaqyuu mengandalkan penjualan offline dan media sosial dengan pencatatan transaksi serta stok menggunakan catatan tangan dan Excel, sehingga data kurang terstruktur dan menyulitkan pemilik maupun karyawan memantau operasional.",
+      },
+      {
+        title: "Jangkauan pasar terbatas dan penurunan pendapatan",
+        description:
+          "Keterbatasan media pemasaran dan informasi produk yang belum tersusun secara terintegrasi turut berdampak pada tren penurunan pendapatan usaha dari Rp37.100.000 (2022), menjadi Rp34.740.000 (2023), hingga Rp26.000.000 (2024).",
+      },
+      {
+        title: "Kebutuhan pengalaman pengguna (UX) yang mudah dan efisien",
+        description:
+          "Sistem tidak cukup hanya lengkap secara fitur, tetapi juga harus mudah dipelajari, membantu, efisien, nyaman digunakan, serta memberi kendali yang jelas bagi pelanggan, karyawan, dan pemilik usaha.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami mengembangkan website e-commerce berbasis Laravel 12 menggunakan metode Prototyping yang melibatkan umpan balik pengguna secara iteratif, dengan modul dan evaluasi sebagai berikut:",
+      items: [
+        {
+          title: "Katalog Produk, Pencarian & Detail Pelanggan",
+          description:
+            "Menyediakan halaman utama pelanggan, filter kategori produk, fitur saran pencarian (search suggest), halaman detail produk terenkripsi, banner promosi/iklan, serta ulasan produk dari pembeli.",
+        },
+        {
+          title: "Keranjang Belanja, Alamat & Pembayaran Midtrans",
+          description:
+            "Memungkinkan pelanggan mengelola keranjang belanja, menyimpan serta memilih alamat pengiriman utama, melakukan checkout dengan payment gateway Midtrans, dan memantau riwayat pesanan.",
+        },
+        {
+          title: "Autentikasi Multi-Role & Login Google (Socialite)",
+          description:
+            "Mendukung registrasi dan login standar maupun menggunakan akun Google melalui Laravel Socialite, dengan pemisahan hak akses antara pelanggan, karyawan, dan owner.",
+        },
+        {
+          title: "Dashboard Admin, Kasir Offline & Laporan Penjualan",
+          description:
+            "Memfasilitasi pengelolaan produk dan stok, diskon, iklan, data karyawan, pemrosesan pesanan online maupun pesanan offline (kasir), serta laporan penjualan bulanan/rentang tanggal dengan ekspor Excel.",
+        },
+        {
+          title: "Evaluasi User Experience (USE Questionnaire & UEQ)",
+          description:
+            "Kualitas pengalaman pengguna dievaluasi menggunakan USE Questionnaire (Learnability, Helpfulness, Efficiency, Affect, Controllability) serta User Experience Questionnaire (Attractiveness, Perspicuity, Efficiency, Dependability, Stimulation, Novelty).",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 12",
+      "PHP 8.2",
+      "Blade",
+      "Tailwind CSS 4",
+      "MySQL",
+      "Midtrans",
+      "Laravel Socialite",
+      "Maatwebsite Excel",
+      "Vite",
+    ],
+    role: "Full-stack Developer & UI/UX Researcher (Proyek Akhir)",
+    year: "2025",
+    thumbnail: "/images/projects/jaqyuu-ecommerce/btw0s2kvmp4xzba5ydzm.webp",
+    media: [
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/btw0s2kvmp4xzba5ydzm.webp",
+        caption: "Dashboard",
+      },
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/yco8znz4fija13ltibwm.webp",
+        caption: "Detail Produk",
+      },
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/updd40ltbhby1cecm0oh.webp",
+        caption: "Keranjang",
+      },
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/zdghhj72npmwp6magysd.webp",
+        caption: "History",
+      },
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/py0chf13dou5nxqh1suu.webp",
+        caption: "Dashboard admin",
+      },
+      {
+        type: "images",
+        src: "/images/projects/jaqyuu-ecommerce/bqhvvd4baq2ciumxvyeu.webp",
+        caption: "Kelola Pesanan",
+      },
+    ],
+    githubUrl: "https://github.com/verr1903/proyek_akhir-1-",
+    liveUrl: "",
+  },
+  {
     slug: "simopu-monitoring-material",
     title: "SiMoPu — Sistem Monitoring & Inventaris Material",
     shortDescription:
@@ -236,82 +340,81 @@ const projects = [
     liveUrl: "",
   },
   {
-    slug: "jaqyuu-ecommerce-umkm",
-    title: "Website E-Commerce UMKM Jaqyuu (Proyek Akhir)",
+    slug: "agrismart-ptpn-gis",
+    title: "AgriSmart — Web-GIS & Analisis Kesuburan Tanah Berbasis ML",
     shortDescription:
-      "Website e-commerce berbasis Laravel 12, Tailwind CSS 4, dan Midtrans untuk UMKM fashion Jaqyuu dengan pendekatan metode Prototyping serta evaluasi UX (USE Questionnaire & UEQ).",
+      "Platform Web-GIS berbasis Laravel 12, Livewire 4, dan Flask ML untuk pemetaan blok kebun, prediksi kesuburan tanah, rekomendasi nutrisi, chatbot AI Gemini, serta ekspor laporan PDF/Excel.",
     summary:
-      "Proyek Akhir perkuliahan berupa perancangan dan pembangunan website e-commerce untuk UMKM fashion Jaqyuu (MTC Mall Panam) yang menjual baju, sweater, dan hoodie. Sistem dikembangkan menggunakan metode Prototyping agar selaras dengan kebutuhan owner, karyawan, dan pelanggan, serta dievaluasi menggunakan USE Questionnaire dan User Experience Questionnaire (UEQ). Platform ini mengintegrasikan katalog produk responsif, login Google (Socialite), keranjang belanja, pembayaran online Midtrans, hingga manajemen pesanan online/offline dan laporan penjualan Excel.",
+      "AgriSmart (PTPN GIS) adalah sistem informasi geografis berbasis web yang mengintegrasikan Laravel 12 dan Livewire 4 dengan layanan Machine Learning Python/Flask untuk memantau kondisi unsur hara serta memprediksi status kesuburan tanah pada tiap blok perkebunan. Sistem ini juga dilengkapi asisten Chatbot AI berbasis Gemini API, pelacakan progres rekomendasi, serta ekspor laporan kesuburan dan riwayat nutrisi dalam format Excel maupun PDF.",
     problems: [
       {
-        title: "Pengelolaan pesanan, stok, dan transaksi masih manual",
+        title: "Pemantauan kondisi unsur hara tiap blok kebun belum terpusat secara spasial",
         description:
-          "Sebelumnya Jaqyuu mengandalkan penjualan offline dan media sosial dengan pencatatan transaksi serta stok menggunakan catatan tangan dan Excel, sehingga data kurang terstruktur dan menyulitkan pemilik maupun karyawan memantau operasional.",
+          "Data unsur hara tanah dan informasi tiap blok perkebunan yang tersebar menyulitkan tim dalam memetakan area dengan tingkat kesuburan rendah maupun memantau riwayat perubahannya.",
       },
       {
-        title: "Jangkauan pasar terbatas dan penurunan pendapatan",
+        title: "Analisis status kesuburan dan tindak lanjut masih membutuhkan proses manual",
         description:
-          "Keterbatasan media pemasaran dan informasi produk yang belum tersusun secara terintegrasi turut berdampak pada tren penurunan pendapatan usaha dari Rp37.100.000 (2022), menjadi Rp34.740.000 (2023), hingga Rp26.000.000 (2024).",
+          "Penentuan status kesuburan berdasarkan parameter unsur hara tanah beserta rekomendasi penanganannya memerlukan model prediktif otomatis agar pengambilan keputusan pemupukan lebih cepat dan terukur.",
       },
       {
-        title: "Kebutuhan pengalaman pengguna (UX) yang mudah dan efisien",
+        title: "Kebutuhan pelaporan periodik dan akses informasi cepat di lapangan",
         description:
-          "Sistem tidak cukup hanya lengkap secara fitur, tetapi juga harus mudah dipelajari, membantu, efisien, nyaman digunakan, serta memberi kendali yang jelas bagi pelanggan, karyawan, dan pemilik usaha.",
+          "Pengguna membutuhkan cara praktis untuk mengekspor laporan kesuburan dan riwayat unsur hara ke Excel/PDF serta berkonsultasi langsung mengenai kondisi blok melalui antarmuka yang responsif.",
       },
     ],
     solution: {
       intro:
-        "Kami mengembangkan website e-commerce berbasis Laravel 12 menggunakan metode Prototyping yang melibatkan umpan balik pengguna secara iteratif, dengan modul dan evaluasi sebagai berikut:",
+        "Kami membangun arsitektur terpisah antara aplikasi web Laravel 12 (Livewire 4) dan microservice Flask Machine Learning dengan modul utama:",
       items: [
         {
-          title: "Katalog Produk, Pencarian & Detail Pelanggan",
+          title: "Peta Blok Interaktif & Detail Blok (Web-GIS)",
           description:
-            "Menyediakan halaman utama pelanggan, filter kategori produk, fitur saran pencarian (search suggest), halaman detail produk terenkripsi, banner promosi/iklan, serta ulasan produk dari pembeli.",
+            "Menyajikan visualisasi peta blok perkebunan dan halaman detail tiap blok beserta riwayat data unsur hara serta tanggal tanam.",
         },
         {
-          title: "Keranjang Belanja, Alamat & Pembayaran Midtrans",
+          title: "Prediksi Kesuburan Tanah (Flask ML & SoilAnalysisService)",
           description:
-            "Memungkinkan pelanggan mengelola keranjang belanja, menyimpan serta memilih alamat pengiriman utama, melakukan checkout dengan payment gateway Midtrans, dan memantau riwayat pesanan.",
+            "Mengirim data unsur hara ke layanan Flask ML (model_kesuburan.pkl) untuk memprediksi status kesuburan, nilai probabilitas, serta mencatat progres pelaksanaan rekomendasi pada tiap sampel.",
         },
         {
-          title: "Autentikasi Multi-Role & Login Google (Socialite)",
+          title: "Dashboard Analitik & Asisten Chatbot AI (Gemini API)",
           description:
-            "Mendukung registrasi dan login standar maupun menggunakan akun Google melalui Laravel Socialite, dengan pemisahan hak akses antara pelanggan, karyawan, dan owner.",
+            "Menampilkan ringkasan analitik kesuburan tanah dan menyediakan fitur chatbot interaktif terintegrasi Gemini API (gemini-2.5-flash) untuk membantu menjawab pertanyaan seputar kondisi lahan.",
         },
         {
-          title: "Dashboard Admin, Kasir Offline & Laporan Penjualan",
+          title: "Laporan & Ekspor Multi-Format (Excel & PDF) + Manajemen Perangkat",
           description:
-            "Memfasilitasi pengelolaan produk dan stok, diskon, iklan, data karyawan, pemrosesan pesanan online maupun pesanan offline (kasir), serta laporan penjualan bulanan/rentang tanggal dengan ekspor Excel.",
-        },
-        {
-          title: "Evaluasi User Experience (USE Questionnaire & UEQ)",
-          description:
-            "Kualitas pengalaman pengguna dievaluasi menggunakan USE Questionnaire (Learnability, Helpfulness, Efficiency, Affect, Controllability) serta User Experience Questionnaire (Attractiveness, Perspicuity, Efficiency, Dependability, Stimulation, Novelty).",
+            "Mendukung ekspor laporan kesuburan, riwayat unsur hara, dan rekomendasi menggunakan Maatwebsite Excel serta DomPDF, dilengkapi verifikasi sesi perangkat pengguna.",
         },
       ],
     },
     techStack: [
       "Laravel 12",
+      "Livewire 4",
       "PHP 8.2",
-      "Blade",
+      "Python",
+      "Flask",
+      "Machine Learning",
       "Tailwind CSS 4",
       "MySQL",
-      "Midtrans",
-      "Laravel Socialite",
+      "Gemini API",
       "Maatwebsite Excel",
+      "DomPDF",
       "Vite",
     ],
-    role: "Full-stack Developer & UI/UX Researcher (Proyek Akhir)",
-    year: "2025",
+    role: "Full-stack & ML Integration Developer",
+    year: "2026",
     thumbnail: "",
     media: [
-      // Taruh gambar/video hasil project di: public/images/projects/jaqyuu-ecommerce/
+      // Taruh gambar/video hasil project di: public/images/projects/agrismart-gis/
       // Contoh:
-      // { type: "image", src: "/images/projects/jaqyuu-ecommerce/beranda.webp", caption: "Halaman Utama Pelanggan" },
+      // { type: "image", src: "/images/projects/agrismart-gis/peta-blok.webp", caption: "Peta Blok Web-GIS AgriSmart" },
     ],
-    githubUrl: "https://github.com/verr1903/proyek_akhir-1-",
+    githubUrl: "https://github.com/cindyardelya22/ptpn_gis",
     liveUrl: "",
   },
+  
 ]
 
 export default projects
