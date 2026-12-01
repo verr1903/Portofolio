@@ -15,6 +15,7 @@ import useReducedMotionSafe from "../../hooks/useReducedMotionSafe"
 const navLinks = [
   { id: "tentang", label: "Tentang", href: "/#tentang" },
   { id: "project", label: "Project", href: "/#project" },
+  { id: "kredensial", label: "Kredensial", href: "/#kredensial" },
   { id: "kontak", label: "Kontak", href: "/#kontak" },
 ]
 
@@ -22,6 +23,7 @@ const sectionLabels = {
   hero: "Beranda",
   tentang: "Tentang",
   project: "Project",
+  kredensial: "Kredensial",
   kontak: "Kontak",
 }
 
@@ -65,7 +67,7 @@ export default function Navbar() {
     }
 
     const updateActive = () => {
-      const ids = ["hero", "tentang", "project", "kontak"]
+      const ids = ["hero", "tentang", "project", "kredensial", "kontak"]
       const scrollPos = window.scrollY + window.innerHeight * 0.35
       let current = "hero"
 
