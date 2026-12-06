@@ -431,6 +431,116 @@ const projects = [
     githubUrl: "https://github.com/verr1903/abudarda",
     liveUrl: "",
   },
+  {
+    slug: "dangerous-routes-web-gis",
+    title: "Dangerous Routes — Web GIS Pemetaan Daerah Rawan Kecelakaan",
+    shortDescription:
+      "Full-Stack Web GIS berbasis OpenLayers, Leaflet, OSRM API, dan PHP/MySQL untuk memetakan titik rawan kecelakaan di Kota Pekanbaru, menganalisis risiko rute teraman (DSS), serta moderasi pelaporan publik.",
+    summary:
+      "Dangerous Routes adalah aplikasi Sistem Informasi Geografis (SIG) berbasis web (Full-Stack Web GIS) untuk memetakan, menganalisis, dan mengelola titik-titik rawan kecelakaan lalu lintas di Kota Pekanbaru, Provinsi Riau. Berawal dari data survei lapangan dan wawancara yang diolah di ArcMap (ArcGIS) ke format GeoJSON dan MySQL, platform ini juga berfungsi sebagai Decision Support System (DSS) bagi pengendara untuk memeriksa rute perjalanan alternatif teraman sekaligus menyediakan pelaporan partisipatif (crowdsourcing) yang dimoderasi melalui dashboard admin.",
+    problems: [
+      {
+        title: "Kurangnya visualisasi spasial yang mudah diakses publik",
+        description:
+          "Data lokasi rawan kecelakaan dari survei lapangan umumnya hanya berbentuk tabel statis atau file GIS desktop (.shp) sehingga tidak dapat diakses langsung oleh masyarakat secara interaktif.",
+      },
+      {
+        title: "Tidak adanya analisis risiko pada rute perjalanan",
+        description:
+          "Aplikasi navigasi umum hanya mencari rute tercepat atau terpendek tanpa mempertimbangkan seberapa banyak titik rawan kecelakaan yang dilewati di sepanjang rute.",
+      },
+      {
+        title: "Keterbatasan pembaruan data secara partisipatif",
+        description:
+          "Kondisi jalan dan tingkat kerawanan terus berubah. Tanpa jalur pelaporan masyarakat dan sistem moderasi admin yang mudah, data peta menjadi cepat usang.",
+      },
+      {
+        title: "Pengelolaan data spasial yang kurang efisien",
+        description:
+          "Input koordinat Longitude dan Latitude secara manual sangat rentan salah ketik tanpa bantuan map picker interaktif dan reverse geocoding otomatis.",
+      },
+    ],
+    solution: {
+      intro:
+        "Dibangun aplikasi Web GIS 3-tier yang mengintegrasikan pengolahan data spasial ArcMap/GeoJSON, antarmuka peta publik OpenLayers/Leaflet, routing OSRM, serta backend PHP & MySQL dengan keamanan sesi dan CSRF:",
+      items: [
+        {
+          title: "Landing Page & Form Usulan Publik (index.html, usulan.php)",
+          description:
+            "Menampilkan navbar responsif, Live Statistics Strip real-time dari get_data.php (total titik rawan, kerawanan tinggi, kecamatan terpantau, dokumentasi foto), serta form usulan titik rawan publik dengan peta mini Leaflet dan reverse geocoding.",
+        },
+        {
+          title: "Peta Interaktif & Analisis SIG (OpenLayers + OSRM Smart Routing)",
+          description:
+            "Menampilkan Spotlight Boundary Kota Pekanbaru (world ring inverse mask), mode Clustering dan Heatmap, filter tingkat kerawanan & pencarian real-time, Geolocation titik rawan terdekat, Basemap Switcher (OSM, Satelit Esri, Dark Mode), Deep Link (?id=...), serta Smart Routing OSRM API hingga 3 rute alternatif dengan skor risiko geodesik (radius 300 m, 500 m, 1.000 m).",
+        },
+        {
+          title: "Dashboard Manajemen Admin & Moderasi (kelola.php)",
+          description:
+            "Dilengkapi grafik distribusi kerawanan & kecamatan (Chart.js), CRUD dengan Interactive Map Picker Leaflet dan reverse geocoding OSM Nominatim, Dual View (Tabel & Grid Kartu) + Lightbox foto, tab moderasi usulan pending (Terima/Tolak), serta ekspor dataset ke CSV dan GeoJSON.",
+        },
+        {
+          title: "Arsitektur Modular & Keamanan Backend (PHP 8+, MySQLi, layout.js)",
+          description:
+            "Komponen UI terpusat di assets/js/layout.js, pemisahan config.php, autentikasi PHP Session + password_verify, prepared statements MySQLi, validasi upload gambar (getimagesize + whitelist ekstensi), dan proteksi X-CSRF-Token pada seluruh mutasi data.",
+        },
+      ],
+      highlight: {
+        label: "Nilai Jual & Keunggulan Sistem",
+        items: [
+          "Full-Stack GIS + Software Engineering",
+          "Decision Support System (Rute Teraman)",
+          "Crowdsourcing & Moderasi Admin",
+          "CSRF, Prepared Statements & Ekspor GeoJSON/CSV",
+        ],
+      },
+    },
+    techStack: [
+      "OpenLayers",
+      "Leaflet",
+      "OSRM API",
+      "OSM Nominatim",
+      "ArcMap / ArcGIS",
+      "GeoJSON",
+      "PHP 8+",
+      "MySQL / MariaDB",
+      "Bootstrap 5",
+      "Chart.js",
+      "Vite",
+    ],
+    role: "Full-Stack Web GIS Developer",
+    year: "2026",
+    thumbnail: "/images/projects/dangerous-routes/beranda.webp",
+    media: [
+      {
+        type: "image",
+        src: "/images/projects/dangerous-routes/beranda.webp",
+        caption: "Halaman Utama & Live Statistics Strip",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dangerous-routes/peta.webp",
+        caption: "Peta Interaktif OpenLayers, Clustering, Heatmap & Smart Routing",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dangerous-routes/usulan.webp",
+        caption: "Form Usulan Titik Rawan Publik dengan Mini Map Leaflet",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dangerous-routes/kelola-data1.webp",
+        caption: "Dashboard Manajemen Admin & Visualisasi Grafik Chart.js",
+      },
+      {
+        type: "image",
+        src: "/images/projects/dangerous-routes/kelola-data2.webp",
+        caption: "CRUD Map Picker, Dual View & Moderasi Usulan Masyarakat",
+      },
+    ],
+    githubUrl: "",
+    liveUrl: "",
+  },
   
 ]
 
