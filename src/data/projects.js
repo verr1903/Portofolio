@@ -353,85 +353,7 @@ const projects = [
     githubUrl: "https://github.com/verr1903/ActScan",
     liveUrl: "",
   },
-
-  {
-    slug: "website-pondok-pesantren-abudarda",
-    title: "Website & Sistem PSB Pondok Pesantren Abu AdDarda",
-    shortDescription:
-      "Website dan sistem Penerimaan Santri Baru (PSB) online berbasis Laravel 11 untuk Pondok Pesantren Abu AdDarda Pekanbaru dalam program PKM.",
-    summary:
-      "Aplikasi web Pondok Pesantren Abu AdDarda Pekanbaru yang dibangun menggunakan Laravel 11 sebagai bagian dari Program Pengabdian kepada Masyarakat (PKM). Sistem ini menghadirkan portal informasi publik pesantren, alur Penerimaan Santri Baru (PSB) secara online dengan dukungan ekspor/impor Excel, modul kantin, serta dashboard admin berbasis multi-role.",
-    problems: [
-      {
-        title: "Akses informasi pesantren yang masih terbatas",
-        description:
-          "Calon santri, orang tua, dan masyarakat membutuhkan portal terpusat untuk mengakses profil yayasan, sejarah, kurikulum SMP/SMA, program Reguler dan Takhassush, bidang Tahfidz, kesantrian, berita, serta pengumuman resmi.",
-      },
-      {
-        title: "Administrasi pendaftaran santri baru secara manual",
-        description:
-          "Proses Penerimaan Santri Baru (PSB) yang belum terdigitalisasi menyulitkan calon santri saat mengisi maupun memperbarui data formulir, serta memperlambat rekapitulasi panitia.",
-      },
-      {
-        title: "Pengelolaan konten lintas bidang oleh banyak pengelola",
-        description:
-          "Pesantren memiliki beberapa unit pengelola (admin utama, kurikulum, tahfidz, dan kesantrian) sehingga dibutuhkan pembagian hak akses agar pembaruan informasi berjalan tertib dan terstruktur.",
-      },
-    ],
-    solution: {
-      intro:
-        "Kami membangun platform web terintegrasi berbasis Laravel 11 dan Blade dengan beberapa modul utama:",
-      items: [
-        {
-          title: "Portal Profil, Akademik & Informasi Publik",
-          description:
-            "Menyajikan halaman beranda dinamis (slideshow, sejarah, yayasan, fasilitas, kegiatan, prestasi), informasi program studi (Reguler & Takhassush), kurikulum SMP/SMA, bidang Tahfidz & Kesantrian, serta halaman berita dan pengumuman.",
-        },
-        {
-          title: "Sistem Penerimaan Santri Baru (PSB) Online",
-          description:
-            "Menyediakan halaman alur PSB, pengisian formulir pendaftaran calon santri baru, pembaruan data formulir oleh pendaftar, halaman penyelesaian pendaftaran, serta fitur Export dan Import Excel menggunakan Maatwebsite Excel untuk memudahkan rekap data panitia.",
-        },
-        {
-          title: "Dashboard Admin Multi-Role",
-          description:
-            "Mengatur hak akses pengguna dengan middleware khusus per bidang (admin utama, kurikulum, tahfidz, dan kesantrian) disertai manajemen akun staf dan orang tua serta pengelolaan seluruh konten situs secara dinamis.",
-        },
-        {
-          title: "Modul Kantin & Profil Pengguna",
-          description:
-            "Menyediakan halaman manajemen kantin (top up, tarik saldo, riwayat transaksi, ubah kata sandi) serta halaman profil pengguna yang dapat diperbarui.",
-        },
-      ],
-    },
-    techStack: [
-      "Laravel 11",
-      "PHP 8.2",
-      "Blade",
-      "Bootstrap 5",
-      "MySQL",
-      "Maatwebsite Excel",
-      "Vite",
-    ],
-    role: "Full-stack Web Developer (PKM)",
-    year: "2024",
-    thumbnail: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
-    media: [
-      {
-        type: "images",
-        src: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
-        caption: "Tampilan Website",
-      },
-      {
-        type: "images",
-        src: "/images/projects/website-pondok-pesantren-abudarda/1748276938668.webp",
-        caption: "Hak Cipta",
-      },
-    ],
-    githubUrl: "https://github.com/verr1903/abudarda",
-    liveUrl: "",
-  },
-  {
+{
     slug: "dangerous-routes-web-gis",
     title: "Dangerous Routes — Web GIS Pemetaan Daerah Rawan Kecelakaan",
     shortDescription:
@@ -532,6 +454,84 @@ const projects = [
     githubUrl: "",
     liveUrl: "",
   },
+  {
+    slug: "website-pondok-pesantren-abudarda",
+    title: "Website & Sistem PSB Pondok Pesantren Abu AdDarda",
+    shortDescription:
+      "Website dan sistem Penerimaan Santri Baru (PSB) online berbasis Laravel 11 untuk Pondok Pesantren Abu AdDarda Pekanbaru dalam program PKM.",
+    summary:
+      "Aplikasi web Pondok Pesantren Abu AdDarda Pekanbaru yang dibangun menggunakan Laravel 11 sebagai bagian dari Program Pengabdian kepada Masyarakat (PKM). Sistem ini menghadirkan portal informasi publik pesantren, alur Penerimaan Santri Baru (PSB) secara online dengan dukungan ekspor/impor Excel, modul kantin, serta dashboard admin berbasis multi-role.",
+    problems: [
+      {
+        title: "Akses informasi pesantren yang masih terbatas",
+        description:
+          "Calon santri, orang tua, dan masyarakat membutuhkan portal terpusat untuk mengakses profil yayasan, sejarah, kurikulum SMP/SMA, program Reguler dan Takhassush, bidang Tahfidz, kesantrian, berita, serta pengumuman resmi.",
+      },
+      {
+        title: "Administrasi pendaftaran santri baru secara manual",
+        description:
+          "Proses Penerimaan Santri Baru (PSB) yang belum terdigitalisasi menyulitkan calon santri saat mengisi maupun memperbarui data formulir, serta memperlambat rekapitulasi panitia.",
+      },
+      {
+        title: "Pengelolaan konten lintas bidang oleh banyak pengelola",
+        description:
+          "Pesantren memiliki beberapa unit pengelola (admin utama, kurikulum, tahfidz, dan kesantrian) sehingga dibutuhkan pembagian hak akses agar pembaruan informasi berjalan tertib dan terstruktur.",
+      },
+    ],
+    solution: {
+      intro:
+        "Kami membangun platform web terintegrasi berbasis Laravel 11 dan Blade dengan beberapa modul utama:",
+      items: [
+        {
+          title: "Portal Profil, Akademik & Informasi Publik",
+          description:
+            "Menyajikan halaman beranda dinamis (slideshow, sejarah, yayasan, fasilitas, kegiatan, prestasi), informasi program studi (Reguler & Takhassush), kurikulum SMP/SMA, bidang Tahfidz & Kesantrian, serta halaman berita dan pengumuman.",
+        },
+        {
+          title: "Sistem Penerimaan Santri Baru (PSB) Online",
+          description:
+            "Menyediakan halaman alur PSB, pengisian formulir pendaftaran calon santri baru, pembaruan data formulir oleh pendaftar, halaman penyelesaian pendaftaran, serta fitur Export dan Import Excel menggunakan Maatwebsite Excel untuk memudahkan rekap data panitia.",
+        },
+        {
+          title: "Dashboard Admin Multi-Role",
+          description:
+            "Mengatur hak akses pengguna dengan middleware khusus per bidang (admin utama, kurikulum, tahfidz, dan kesantrian) disertai manajemen akun staf dan orang tua serta pengelolaan seluruh konten situs secara dinamis.",
+        },
+        {
+          title: "Modul Kantin & Profil Pengguna",
+          description:
+            "Menyediakan halaman manajemen kantin (top up, tarik saldo, riwayat transaksi, ubah kata sandi) serta halaman profil pengguna yang dapat diperbarui.",
+        },
+      ],
+    },
+    techStack: [
+      "Laravel 11",
+      "PHP 8.2",
+      "Blade",
+      "Bootstrap 5",
+      "MySQL",
+      "Maatwebsite Excel",
+      "Vite",
+    ],
+    role: "Full-stack Web Developer (PKM)",
+    year: "2024",
+    thumbnail: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
+    media: [
+      {
+        type: "images",
+        src: "/images/projects/website-pondok-pesantren-abudarda/1748276912221.webp",
+        caption: "Tampilan Website",
+      },
+      {
+        type: "images",
+        src: "/images/projects/website-pondok-pesantren-abudarda/1748276938668.webp",
+        caption: "Hak Cipta",
+      },
+    ],
+    githubUrl: "https://github.com/verr1903/abudarda",
+    liveUrl: "",
+  },
+  
   
 ]
 
