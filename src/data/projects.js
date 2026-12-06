@@ -485,15 +485,6 @@ const projects = [
             "Komponen UI terpusat di assets/js/layout.js, pemisahan config.php, autentikasi PHP Session + password_verify, prepared statements MySQLi, validasi upload gambar (getimagesize + whitelist ekstensi), dan proteksi X-CSRF-Token pada seluruh mutasi data.",
         },
       ],
-      highlight: {
-        label: "Nilai Jual & Keunggulan Sistem",
-        items: [
-          "Full-Stack GIS + Software Engineering",
-          "Decision Support System (Rute Teraman)",
-          "Crowdsourcing & Moderasi Admin",
-          "CSRF, Prepared Statements & Ekspor GeoJSON/CSV",
-        ],
-      },
     },
     techStack: [
       "OpenLayers",
